@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Lotus Table sample concept artwork</title>
+  <desc id="desc">Original abstract composition of a shared table, bowls, herbs, and a lotus motif.</desc>
+  <rect width="1600" height="1000" fill="#f3eadc"/>
+  <circle cx="1240" cy="210" r="330" fill="#af3429"/>
+  <path d="M0 690C270 570 500 575 760 710s540 145 840 10v280H0Z" fill="#294a3a"/>
+  <ellipse cx="720" cy="515" rx="430" ry="190" fill="#fff9ee" stroke="#2a231d" stroke-width="18"/>
+  <ellipse cx="720" cy="515" rx="320" ry="125" fill="#d99561"/>
+  <circle cx="585" cy="480" r="72" fill="#f8eddc" stroke="#2a231d" stroke-width="13"/>
+  <circle cx="855" cy="545" r="84" fill="#f8eddc" stroke="#2a231d" stroke-width="13"/>
+  <g fill="none" stroke="#294a3a" stroke-width="18" stroke-linecap="round">
+    <path d="M405 260c75 55 118 130 125 225"/>
+    <path d="M424 302c-80-45-145 10-131 89 80 18 131-20 131-89Z" fill="#4b765d"/>
+    <path d="M476 365c75-50 145-4 141 76-76 25-134-7-141-76Z" fill="#4b765d"/>
+  </g>
+  <g fill="#af3429">
+    <path d="M1100 550c64-90 132-91 193-2-61 87-129 88-193 2Z"/>
+    <path d="M1128 490c5-108 62-146 160-101-7 105-62 142-160 101Z"/>
+    <path d="M1128 610c5 108 62 146 160 101-7-105-62-142-160-101Z"/>
+  </g>
+  <text x="88" y="110" fill="#294a3a" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="7">LOTUS TABLE</text>
+  <text x="88" y="155" fill="#6f6255" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">SAMPLE ART • FICTIONAL CONCEPT</text>
+</svg>

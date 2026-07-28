@@ -1,152 +1,159 @@
-# Restaurant Demo Studio
+# Local Business Demo Studio
 
-A reusable Next.js factory for preparing private, personalized restaurant website concepts. One shared application renders every prospect from a validated configuration and a restaurant-specific media folder, so a demo can be created or removed without copying the application.
+A single Next.js application for creating polished, private discussion concepts for restaurants, shops, service companies, and independent professionals. Each prospect is one validated configuration plus one isolated local-media folder; shared presets and sections render every `/demo/[slug]` route.
 
-The included **Lotus Table** demo is fictional sample content. Every prospect route and the internal studio are marked `noindex, nofollow`.
+All included businesses are fictional. The Studio and every demo are `noindex, nofollow`.
 
-## Project boundaries
+## Repository boundary and migration
 
-This repository must remain at:
+The repository belongs at `Websitedemo/website-demo`. Do not place application files or initialize Git in the parent `Websitedemo` folder, create a nested `website-demo/website-demo`, or create a second application for another industry.
 
-```text
-Websitedemo/
-└── restaurant-demo/       # this repository
-```
+This repository was renamed from `Website-Demo-Restaurant` to `Website-Demo`. Its canonical local checkout is `Websitedemo/website-demo`, and its canonical remote is `https://github.com/khoi9034/Website-Demo.git`. The existing restaurant system, including Lotus Table, was preserved as the `restaurant-hospitality` preset inside this single application; no second application or `other-websites` project is used.
 
-Do not initialize Git in the parent `Websitedemo` folder or place project files there. Do not create a nested `restaurant-demo/restaurant-demo` folder. Restaurant-specific content belongs only in:
+## Start locally
 
-```text
-src/content/restaurants/   # validated configuration
-public/restaurants/[slug]/ # approved local media
-```
-
-The shared renderer, components, schemas, and theme presets stay in `src/app`, `src/components`, and `src/lib`.
-
-## Quick start
-
-Requirements: a current Node.js LTS release and npm.
+Requirements: Node.js 20.9 or newer and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open:
+Open the Studio at [http://localhost:3000](http://localhost:3000) or Lotus Table at [http://localhost:3000/demo/lotus-table](http://localhost:3000/demo/lotus-table). No API keys, database, CMS, or environment variables are required.
 
-- Studio: [http://localhost:3000](http://localhost:3000)
-- Fictional sample: [http://localhost:3000/demo/lotus-table](http://localhost:3000/demo/lotus-table)
-
-No API keys, database, CMS, or environment variables are required.
-
-## Commands
+Production checks:
 
 ```bash
-npm run dev
 npm run lint
 npm run typecheck
 npm test
+npm run demo:validate
 npm run build
 npm start
 ```
 
-Manage restaurant demos with:
-
-```bash
-npm run demo:list
-npm run demo:new -- --slug pho-88 --name "Pho 88" --cuisine "Vietnamese" --theme heritage
-npm run demo:remove -- --slug pho-88
-npm run demo:remove -- --slug pho-88 --confirm
-```
-
-`demo:remove` is a dry run unless `--confirm` is present. It prints the exact restaurant configuration and media folder it will remove and never touches shared application files.
-
-## How the shared architecture works
+## Architecture
 
 ```text
-src/app/page.tsx                 internal Demo Studio
-src/app/demo/[slug]/             statically generated prospect routes
-src/components/restaurant/       shared public sections and interactions
-src/components/studio/           internal demo inventory
-src/content/restaurants/         one configuration per restaurant
-src/lib/restaurant-schema.ts     Zod validation and shared types
-src/lib/restaurants.ts           validated configuration loader
-src/lib/themes.ts                reusable visual presets
-public/restaurants/[slug]/       restaurant-specific approved assets
-public/demo-placeholders/        neutral shared placeholder artwork
-scripts/                         safe create, list, and remove commands
-docs/                            workflow and content-safety guidance
+src/app/                         Studio, static demo route, metadata, robots, sitemap
+src/components/                  shared layouts, sections, forms, and UI
+src/content/businesses/          one TypeScript configuration per business
+src/generated/business-registry.ts
+                                 generated static import registry; never edit manually
+src/lib/business-schema.ts       Zod validation and inferred TypeScript types
+src/lib/businesses.ts            validated loader and route lookups
+src/presets/industries.ts        business-type defaults and section recommendations
+src/presets/layouts.ts           shared composition presets
+src/lib/themes.ts                CSS-variable design tokens
+public/businesses/[slug]/        media isolated to one business
+public/demo-placeholders/        shared, honest sample artwork
+scripts/                         safe create, list, validate, remove, and registry tools
 ```
 
-The dynamic route loads a configuration by slug, selects its theme preset, hides sections without usable content, and renders the same component system for every restaurant. Valid slugs are prebuilt with `generateStaticParams`; unknown slugs receive a not-found response.
+`generateStaticParams` builds enabled configurations from the generated registry. Unlisted demos retain direct routes but stay out of the Studio; disabled demos do not render. Missing optional content hides its section instead of producing an empty block.
+
+## Configuration system
+
+Every file in `src/content/businesses/` uses the common identity, contact, hours, hero, action, section, form, trust, and footer model plus one industry-specific content branch. Zod validates it at runtime, while `satisfies BusinessInput` gives immediate editor feedback.
+
+Industry presets provide sensible section order, navigation, actions, form purpose, and empty states. Included presets are:
+
+- `restaurant-hospitality`
+- `auto-service`
+- `beauty-wellness`
+- `contractor-home-services`
+- `retail-local-shop`
+- `repair-alterations`
+- `professional-services`
+- `fitness-instruction`
+- `custom-local-business`
+
+Layouts are `hospitality`, `service-led`, `portfolio-led`, `storefront`, `professional`, and `program-led`. Themes are `heritage`, `warm`, `modern`, `bold`, `industrial`, `precision`, `luxury`, `editorial`, `friendly`, and `minimal`.
+
+Sections use shared IDs with optional order, visibility, labels, headings, and variants. Actions are typed and support calls, text messages, email, directions, ordering, reservations, catering, appointments, quotes, estimates, consultations, product inquiries, stores, menus, galleries, and page-section targets. Invalid or missing actions do not render.
+
+For non-fictional demos, trust-sensitive facts are explicit: use `{ value, verified: true }` for `establishedYear`, `{ text, verified: true }` for an emergency-service note, and `verified: true` on financing or warranty callouts. Fictional starters may keep simple sample values.
+
+Forms support:
+
+- `hidden`: renders nothing.
+- `demo`: validates locally, stores nothing, and says no message was delivered.
+- `mailto`: validates and opens a pre-addressed email draft.
+- `external`: opens a configured safe external service without claiming an integration.
 
 ## Create a demo
 
-1. Run `demo:new` with a lowercase, hyphenated slug.
-2. Edit the generated configuration in `src/content/restaurants/`.
-3. Put owner-approved or properly licensed images in `public/restaurants/[slug]/`.
-4. Reference images with public paths such as `/restaurants/pho-88/hero.webp`.
-5. Verify all phone, email, directions, order, reservation, and catering links.
-6. Review the result at `/demo/[slug]` on mobile and desktop.
+```bash
+npm run demo:new -- --slug el-nito-auto-repair --name "El Nito Auto Repair" --type auto-repair --preset auto-service --layout service-led --theme industrial
+```
 
-The generator rejects invalid or duplicate slugs and never overwrites an existing restaurant. See [the one-hour workflow](docs/DEMO-WORKFLOW.md) for a repeatable production checklist.
+Only `--slug`, `--name`, and `--type` are required. The type supplies safe defaults when preset, layout, or theme are omitted. Add `--studio-visibility unlisted` when a direct route should not appear in the Studio.
 
-## Edit a configuration
-
-Restaurant files are TypeScript objects validated by Zod at load time. Start with identity, contact information, hours, hero copy, menu categories, and the desired theme (`heritage`, `modern`, `warm`, `bold`, or `minimal`). Optional actions and sections disappear automatically when their required content is absent.
-
-Keep the route slug, configuration slug, and media folder name identical. Use ISO dates (`YYYY-MM-DD`) for the last-updated field. Run `npm run typecheck` after edits; run `npm test` when changing validation or management scripts.
-
-## Add approved images
-
-Prefer optimized WebP or AVIF files sized close to their displayed dimensions. Give every configured image accurate alt text, avoid text baked into images, and keep filenames short and descriptive.
+The command rejects unsafe or duplicate slugs, creates:
 
 ```text
-public/restaurants/pho-88/
-├── hero.webp
-├── dining-room.webp
-└── dish-pho-dac-biet.webp
+src/content/businesses/el-nito-auto-repair.ts
+public/businesses/el-nito-auto-repair/
 ```
 
-Do not copy images from search results, review sites, delivery platforms, or social media. Until usage rights are confirmed, keep the neutral placeholders and label the concept as sample content. More detail is in [the content guidelines](docs/CONTENT-GUIDELINES.md).
+and regenerates the marked registry. It never overwrites another demo.
 
-## Remove a rejected demo
+## Edit and add approved images
 
-First preview the exact deletion:
+Edit only the business configuration and its matching media folder. Keep the filename, configured slug, route, and folder identical. Use ISO dates (`YYYY-MM-DD`) and verify every visible fact and link.
+
+Save original, licensed, or owner-approved media under `public/businesses/[slug]/`, optimize it as WebP or AVIF, and provide meaningful alt text. Reference it as `/businesses/[slug]/filename.webp`. Shared neutral placeholders may use `/demo-placeholders/`. Never copy search, review-platform, directory, competitor, or social-media images.
+
+Run validation after every edit:
 
 ```bash
-npm run demo:remove -- --slug pho-88
+npm run demo:validate
 ```
 
-After checking the printed paths:
+## List, hide, and remove demos
 
 ```bash
-npm run demo:remove -- --slug pho-88 --confirm
+npm run demo:list
 ```
 
-Review `git diff` before committing. Removal should delete only that slug’s configuration and `public/restaurants/[slug]` folder.
+To hide an enabled demo from the Studio while keeping its direct route, set `studioVisibility: "unlisted"`.
 
-## Production build and Vercel
-
-Validate locally:
+Removal is preview-only by default:
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
+npm run demo:remove -- --slug el-nito-auto-repair
+npm run demo:remove -- --slug el-nito-auto-repair --confirm
 ```
 
-Push the repository to GitHub, import it into Vercel, keep the framework preset as Next.js, and deploy with the default build command. No environment variables are needed. Prospect links are intentionally excluded from search indexing, but `noindex` is not access control: share private demo URLs only with their intended recipients.
+The preview names the business and exact repository-relative targets. Confirmed removal stages only that configuration and asset folder, updates the registry, and rolls back a failed pre-commit operation.
+
+## Deployment
+
+Use one Vercel project with the repository root, Next.js framework preset, `npm install`, and `npm run build`. No environment variables are required. See [Deployment](docs/DEPLOYMENT.md).
+
+`noindex` and `robots.txt` reduce discovery; they are not authentication. Anyone with a deployed route can visit it. Do not publish a concept as an official site until the owner approves the facts, rights, outbound actions, and final content.
 
 ## Content ownership
 
-Use public facts as research inputs, then write original copy. Never copy reviews, menu prose, photographs, logos, or other protected content from Yelp, Google, delivery services, social networks, or a restaurant’s existing site without permission. Verify menus, pricing, hours, and outbound links with the owner before publication. Keep the unofficial-concept disclosure visible until the owner approves the final site.
+Every demo must visibly retain:
+
+> Unofficial website concept prepared for discussion. Content, services, pricing, imagery, credentials, and business details require owner approval before publication.
+
+Use public facts only as research inputs, write original copy, label all fictional/sample pricing and media, and never fabricate reviews, results, credentials, licensing, insurance, warranties, inventory, or endorsement. Keep private prospect notes and customer inquiries outside this repository.
+
+## Documentation
+
+- [Demo workflow](docs/DEMO-WORKFLOW.md)
+- [Business types and defaults](docs/BUSINESS-TYPES.md)
+- [Content and media rules](docs/CONTENT-GUIDELINES.md)
+- [Five-minute owner presentation](docs/SALES-PRESENTATION.md)
+- [Deployment](docs/DEPLOYMENT.md)
 
 ## Troubleshooting
 
-- **A demo returns 404:** run `npm run demo:list`, confirm the slug matches the configuration filename, then restart the dev server after adding a new file.
-- **Validation fails:** read the reported field path; check URL formats, required identity fields, hours, and duplicate slugs.
-- **An image is missing:** confirm it is under `public/restaurants/[slug]/` and its configured path begins with `/restaurants/[slug]/`.
-- **An action is absent:** add a valid URL and enable the corresponding section/action in the configuration.
-- **A build uses stale output:** stop the dev server, delete only the local `.next` build cache, and run `npm run build` again.
-- **Removal refuses to run:** use a configured slug, inspect the dry run, and add `--confirm` only when the listed targets are correct.
+- **A route returns 404:** confirm `enabled: true`, run `npm run demo:list`, verify the filename and slug match, and restart development after adding a file.
+- **Validation reports a stale registry:** run `npm run demo:registry`; `dev` and `build` also regenerate it automatically.
+- **An image is missing:** keep it below the matching `public/businesses/[slug]/` folder and use a `/businesses/[slug]/...` URL.
+- **An action or section is absent:** add its valid target and required content; unsupported content intentionally auto-hides.
+- **Removal refuses to run:** use a configured lowercase slug, inspect the preview, then add `--confirm`.
+- **A build seems stale:** stop development, remove only `.next`, then rerun `npm run build`.

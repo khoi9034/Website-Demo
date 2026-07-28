@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Sample nail style study in plum and blush</title>
+  <desc id="desc">Original abstract placeholder artwork created for this fictional demo.</desc>
+  <rect width="1200" height="900" fill="#f4e8e8"/>
+  <circle cx="210" cy="190" r="250" fill="#c8a1ad"/>
+  <circle cx="1020" cy="730" r="330" fill="#6f4055"/>
+  <path d="M220 650C380 360 550 300 760 170c-40 270-190 480-460 610z" fill="#fff9f6"/>
+  <path d="M420 650c110-210 250-300 410-390-45 220-150 380-350 500z" fill="#9d697e"/>
+  <g fill="#3b2430" font-family="Arial, sans-serif">
+    <text x="70" y="790" font-size="26" font-weight="700" letter-spacing="7">SAMPLE STYLE STUDY 01</text>
+    <text x="70" y="835" font-size="18" letter-spacing="3">FICTIONAL · NOT CLIENT WORK</text>
+  </g>
+</svg>

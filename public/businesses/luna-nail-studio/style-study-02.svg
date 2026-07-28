@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Sample nail style study in sage and pearl</title>
+  <desc id="desc">Original abstract placeholder artwork created for this fictional demo.</desc>
+  <rect width="1200" height="900" fill="#eef0e8"/>
+  <path d="M0 0h570L350 900H0z" fill="#afbaa7"/>
+  <path d="M1200 0v900H690L880 0z" fill="#506256"/>
+  <circle cx="600" cy="390" r="230" fill="#faf7ef"/>
+  <circle cx="600" cy="390" r="132" fill="#d8c9b5"/>
+  <path d="M565 245h70v290h-70zM455 355h290v70H455z" fill="#7c5263" opacity=".88"/>
+  <g fill="#25342b" font-family="Arial, sans-serif">
+    <text x="70" y="790" font-size="26" font-weight="700" letter-spacing="7">SAMPLE STYLE STUDY 02</text>
+    <text x="70" y="835" font-size="18" letter-spacing="3">FICTIONAL · NOT CLIENT WORK</text>
+  </g>
+</svg>

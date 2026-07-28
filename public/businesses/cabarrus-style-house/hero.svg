@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Cabarrus Style House sample concept artwork</title>
+  <desc id="desc">Original editorial formalwear composition with abstract gown and tuxedo silhouettes.</desc>
+  <rect width="1600" height="1000" fill="#f1ece2"/>
+  <rect x="1010" width="590" height="1000" fill="#6f4f32"/>
+  <path d="M515 245c-46 0-82 36-82 82 0 37 24 68 58 78l-118 430h405L655 405c34-10 59-41 59-78 0-46-37-82-82-82Z" fill="#a87963"/>
+  <path d="M1022 230h225l90 128-76 130v352h-253V488l-77-130Z" fill="#23211f"/>
+  <path d="m1085 230 49 180 52-180M1085 585h176" fill="none" stroke="#f1ece2" stroke-width="20"/>
+  <circle cx="1135" cy="474" r="15" fill="#caa76e"/>
+  <circle cx="1135" cy="532" r="15" fill="#caa76e"/>
+  <path d="M160 780h660M160 830h530" stroke="#6f4f32" stroke-width="18"/>
+  <text x="80" y="108" fill="#2a2723" font-family="Georgia, serif" font-size="33" font-weight="700" letter-spacing="5">CABARRUS STYLE HOUSE</text>
+  <text x="80" y="155" fill="#746d63" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">SAMPLE ART • FICTIONAL CONCEPT</text>
+</svg>

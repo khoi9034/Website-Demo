@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Luna Nail Studio sample concept artwork</title>
+  <desc id="desc">Original soft editorial composition of color swatches, crescent forms, and a sample polish bottle.</desc>
+  <rect width="1600" height="1000" fill="#f6eeec"/>
+  <circle cx="1280" cy="235" r="330" fill="#382a31"/>
+  <circle cx="1375" cy="175" r="275" fill="#f6eeec"/>
+  <path d="M0 735c285-155 562-116 817 16 268 138 515 134 783-17v266H0Z" fill="#b8798e"/>
+  <rect x="565" y="248" width="420" height="472" rx="72" fill="#fffaf9" stroke="#382a31" stroke-width="16"/>
+  <rect x="670" y="142" width="210" height="160" rx="32" fill="#382a31"/>
+  <path d="M658 462c52-102 167-137 273-89-16 135-111 238-260 236-45-43-51-94-13-147Z" fill="#d6a3b1"/>
+  <g>
+    <circle cx="220" cy="380" r="78" fill="#8e566c"/>
+    <circle cx="360" cy="380" r="78" fill="#d2a0ae"/>
+    <circle cx="220" cy="530" r="78" fill="#e0beb7"/>
+    <circle cx="360" cy="530" r="78" fill="#f0d8cf"/>
+  </g>
+  <text x="80" y="108" fill="#382a31" font-family="Georgia, serif" font-size="34" font-weight="700" letter-spacing="6">LUNA NAIL STUDIO</text>
+  <text x="80" y="155" fill="#7b6870" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">SAMPLE ART • FICTIONAL CONCEPT</text>
+</svg>

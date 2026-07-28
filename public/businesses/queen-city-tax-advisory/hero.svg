@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Queen City Tax Advisory sample concept artwork</title>
+  <desc id="desc">Original precision composition of organized documents, a city grid, and check marks.</desc>
+  <rect width="1600" height="1000" fill="#eef3f5"/>
+  <path d="M1050 0h550v1000h-550Z" fill="#163347"/>
+  <path d="M1130 120v760M1270 120v760M1410 120v760M1070 255h470M1070 410h470M1070 565h470M1070 720h470" stroke="#2f6079" stroke-width="8"/>
+  <rect x="225" y="220" width="620" height="570" fill="#fff" stroke="#163347" stroke-width="18"/>
+  <rect x="310" y="315" width="310" height="30" fill="#86a8b8"/>
+  <rect x="310" y="390" width="440" height="22" fill="#cad9df"/>
+  <rect x="310" y="450" width="390" height="22" fill="#cad9df"/>
+  <rect x="310" y="510" width="420" height="22" fill="#cad9df"/>
+  <path d="m325 632 68 68 148-174" fill="none" stroke="#1b7890" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1320" cy="530" r="150" fill="#e6ad55"/>
+  <path d="M1280 520h80M1320 480v80" stroke="#163347" stroke-width="18"/>
+  <text x="78" y="105" fill="#163347" font-family="Georgia, serif" font-size="32" font-weight="700" letter-spacing="5">QUEEN CITY TAX ADVISORY</text>
+  <text x="78" y="152" fill="#647985" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">SAMPLE ART • FICTIONAL CONCEPT</text>
+</svg>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { RestaurantSite } from "@/components/restaurant/restaurant-site";
-import { getRestaurant, getRestaurantSlugs } from "@/lib";
+import { BusinessSite } from "@/components/business/business-site";
+import { getBusiness, getBusinessSlugs } from "@/lib/businesses";
 
 type DemoPageProps = {
   params: Promise<{ slug: string }>;
@@ -10,43 +10,37 @@ type DemoPageProps = {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getRestaurantSlugs().map((slug) => ({ slug }));
+  return getBusinessSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: DemoPageProps): Promise<Metadata> {
-  const restaurant = getRestaurant((await params).slug);
+  const business = getBusiness((await params).slug);
 
-  if (!restaurant) {
+  if (!business) {
     return {
-      title: "Restaurant demo not found",
+      title: "Business demo not found",
       robots: { index: false, follow: false },
     };
   }
 
+  const title = `${business.name} | Unofficial website concept`;
   return {
-    title: `${restaurant.name} | Unofficial website concept`,
-    description: restaurant.description,
-    icons: restaurant.favicon ? { icon: restaurant.favicon } : undefined,
+    title,
+    description: business.description,
+    icons: business.brand.favicon
+      ? { icon: business.brand.favicon }
+      : undefined,
     openGraph: {
-      title: `${restaurant.name} | Unofficial website concept`,
-      description: restaurant.description,
+      title,
+      description: business.description,
       type: "website",
-      images: [
-        {
-          url: "/og.jpg",
-          width: 1200,
-          height: 630,
-          alt: "Restaurant Demo Studio — Build once. Personalize quickly.",
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${restaurant.name} | Unofficial website concept`,
-      description: restaurant.description,
-      images: ["/og.jpg"],
+      title,
+      description: business.description,
     },
     robots: {
       index: false,
@@ -57,9 +51,7 @@ export async function generateMetadata({
 }
 
 export default async function DemoPage({ params }: DemoPageProps) {
-  const restaurant = getRestaurant((await params).slug);
-
-  if (!restaurant) notFound();
-
-  return <RestaurantSite restaurant={restaurant} />;
+  const business = getBusiness((await params).slug);
+  if (!business) notFound();
+  return <BusinessSite business={business} />;
 }

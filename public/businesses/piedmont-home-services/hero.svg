@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Piedmont Home Services sample concept artwork</title>
+  <desc id="desc">Original friendly composition of a Carolina home, project plan, and simple tools.</desc>
+  <rect width="1600" height="1000" fill="#f2efe2"/>
+  <circle cx="1300" cy="170" r="245" fill="#e1ad62"/>
+  <path d="M0 720c320-164 650-157 945 5 227 125 438 122 655 17v258H0Z" fill="#315d49"/>
+  <path d="m310 535 405-315 405 315v318H310Z" fill="#fffdf6" stroke="#263a31" stroke-width="20" stroke-linejoin="round"/>
+  <path d="m715 220 405 315M310 535l405-315" stroke="#263a31" stroke-width="28"/>
+  <rect x="650" y="595" width="160" height="258" fill="#d8894c" stroke="#263a31" stroke-width="16"/>
+  <rect x="420" y="595" width="150" height="125" fill="#b9d3c7" stroke="#263a31" stroke-width="16"/>
+  <rect x="860" y="595" width="150" height="125" fill="#b9d3c7" stroke="#263a31" stroke-width="16"/>
+  <path d="M1218 520v265M1140 594h156M1220 520l88-88M1220 520l-86-86" stroke="#263a31" stroke-width="24" stroke-linecap="round"/>
+  <text x="78" y="105" fill="#263a31" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="6">PIEDMONT HOME SERVICES</text>
+  <text x="78" y="152" fill="#687269" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">SAMPLE ART • FICTIONAL CONCEPT</text>
+</svg>

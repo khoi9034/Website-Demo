@@ -15,36 +15,32 @@ const geistMono = Geist_Mono({
 const vercelHost =
   process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const description =
-  "A reusable studio for creating configuration-driven restaurant website concepts.";
+  "A reusable studio for creating configuration-driven local business website concepts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     vercelHost ? `https://${vercelHost}` : "http://localhost:3000",
   ),
   title: {
-    default: "Restaurant Demo Studio",
+    default: "Local Business Demo Studio",
     template: "%s",
   },
   description,
-  applicationName: "Restaurant Demo Studio",
+  applicationName: "Local Business Demo Studio",
   openGraph: {
-    title: "Restaurant Demo Studio",
+    title: "Local Business Demo Studio",
     description,
     type: "website",
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Restaurant Demo Studio — Build once. Personalize quickly.",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Restaurant Demo Studio",
+    title: "Local Business Demo Studio",
     description,
-    images: ["/og.jpg"],
+  },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
   },
 };
 

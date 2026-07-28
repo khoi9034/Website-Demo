@@ -1,104 +1,36 @@
-# One-hour restaurant demo workflow
+# Repeatable demo workflow
 
-This checklist keeps each prospect demo focused, verifiable, and easy to remove. Do not let the time box justify copying protected content or publishing unverified claims.
+Use this 30–60 minute process for every prospect. A tight time box never justifies copied media, unverified claims, or publishing without approval.
 
-## 0–10 minutes: research public facts
-
-- Record only factual business details needed for the concept: name, cuisine, public contact information, address, service options, and published hours.
-- Note the source and date checked outside the repository.
-- Treat prices, menus, hours, and service availability as unverified until the owner confirms them.
-- Do not download reviews, photos, logos, menu descriptions, or social posts.
-
-## 10–18 minutes: create the configuration
-
-Use a lowercase, hyphenated slug:
-
-```bash
-npm run demo:new -- --slug pho-88 --name "Pho 88" --cuisine "Vietnamese" --theme heritage
-```
-
-Open the generated file in `src/content/restaurants/`, keep its status as `draft`, and fill only fields supported by reliable information. Confirm the route appears in `npm run demo:list`.
-
-## 18–28 minutes: add licensed or approved media
-
-- Ask the owner for original files or written permission.
-- Save only restaurant-specific media in `public/restaurants/[slug]/`.
-- Resize and optimize images before adding them.
-- Write meaningful alt text describing the image’s purpose and visible subject.
-- Use the neutral shared placeholders when rights or subject matter are uncertain.
-
-Never copy assets from Yelp, Google, Facebook, Instagram, delivery platforms, search results, or another website.
-
-## 28–36 minutes: customize the key message
-
-- Write an original headline and short supporting paragraph.
-- Feature the restaurant’s strongest verifiable differentiator.
-- Keep the unofficial-concept disclosure visible.
-- Choose only useful sections; leave unsupported sections hidden.
-- Label placeholder or fictional material clearly.
-- Never invent awards, reviews, history, ownership, sourcing claims, or popularity metrics.
-
-## 36–43 minutes: verify conversion links
-
-Test every visible action:
-
-- Phone links open the correct `tel:` number.
-- Email links use the correct `mailto:` address.
-- Directions point to the intended address.
-- Order, reservation, and catering links reach the correct destination.
-- External links open safely in a new tab where appropriate.
-- Missing actions are hidden rather than linked to `#`.
-
-Check the hours, holiday notice, address, price range, and menu details one more time.
-
-## 43–50 minutes: test mobile
-
-Start the site with `npm run dev` and inspect `/demo/[slug]` at approximately 320, 390, 768, and 1440 pixels wide.
-
-- Open and close the mobile navigation with keyboard and touch.
-- Switch menu categories.
-- Test sticky mobile actions.
-- Tab through all controls and confirm visible focus.
-- Check for horizontal overflow, clipped headings, layout shift, broken images, or empty sections.
-- Enable reduced motion and verify the page remains usable.
-
-## 50–55 minutes: present the private demo
-
-- Keep the restaurant status at `draft` until your own checks pass, then set it to `ready`.
-- Share the unguessable/private context directly with the intended prospect.
-- Explain that the route is an unofficial discussion concept, not a live official website.
-- Identify every placeholder and every detail awaiting owner verification.
-- Record requested changes and approval separately; `noindex` does not provide authentication.
-
-## 55–60 minutes: update status, convert, or remove
-
-Use the status progression deliberately:
-
-```text
-draft → ready → contacted → interested → converted
-                                  └────→ rejected
-```
-
-Update the configuration’s last-updated date whenever content changes.
-
-If the prospect converts, replace remaining placeholders, secure explicit content approval, run the full validation suite, and plan the official deployment.
-
-If the prospect rejects the concept, preview removal before deleting anything:
+1. **Verify the need.** Confirm the prospect does not already control a website that solves the same problem.
+2. **Research basic public facts only.** Record contact details, address, hours, and offered services or products; keep source notes outside this public repository.
+3. **Create the configuration.** Run `npm run demo:new -- --slug example-business --name "Example Business" --type other`.
+4. **Select the industry preset.** Keep the type default unless another preset better matches the real conversion path.
+5. **Select the layout and theme.** Choose composition for the industry, not merely a favorite color.
+6. **Identify the strongest conversion action.** Prefer one verifiable next step such as call, directions, booking, order, quote, or consultation.
+7. **Add verified content only.** Include only confirmed services, products, menu items, prices, hours, credentials, and business facts.
+8. **Use safe placeholders.** Mark fictional copy, sample prices, and sample media; hide sections that would mislead.
+9. **Add approved media.** Use original, licensed, or owner-approved files in `public/businesses/[slug]/`.
+10. **Verify actions.** Test phone, text, email, directions, ordering, booking, quote, estimate, consultation, menu, and external links that appear.
+11. **Test mobile presentation.** Check approximately 320, 390, 768, and 1440 pixels; test navigation, sticky actions, forms, FAQs, category controls, focus, reduced motion, and overflow.
+12. **Present the private concept.** Explain that the route is an unofficial discussion aid and that `noindex` is not access control.
+13. **Ask what the owner wants changed.** Record feedback and approval privately, never in a public config.
+14. **Update status.** Use the configured lifecycle and refresh `lastUpdated`.
+15. **Convert or remove safely.** Replace placeholders and secure approval for a client launch, or preview and confirm removal:
 
 ```bash
-npm run demo:remove -- --slug pho-88
-npm run demo:remove -- --slug pho-88 --confirm
+npm run demo:remove -- --slug example-business
+npm run demo:remove -- --slug example-business --confirm
 ```
 
-Review `git diff` to confirm that only the selected configuration and media folder were removed.
-
-## Final handoff check
+Before presentation or handoff:
 
 ```bash
 npm run lint
 npm run typecheck
 npm test
+npm run demo:validate
 npm run build
 ```
 
-Do not present a route with failing checks, broken links, unlicensed media, unverified ownership claims, or an absent unofficial-concept notice.
+Do not present a route with broken checks, missing disclosures, unlicensed media, copied reviews, unsupported claims, or dead actions.

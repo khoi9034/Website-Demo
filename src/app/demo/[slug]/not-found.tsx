@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { ArrowLeft, UtensilsCrossed } from "lucide-react";
+import { ArrowLeft, Building2 } from "lucide-react";
 
 export default function DemoNotFound() {
   return (
     <main className="demo-missing">
       <div className="demo-missing__mark" aria-hidden="true">
-        <UtensilsCrossed />
+        <Building2 />
       </div>
       <p className="restaurant-eyebrow">Private preview</p>
-      <h1>This restaurant concept is no longer available.</h1>
+      <h1>This business concept is no longer available.</h1>
       <p>
-        The link may be outdated, or the concept may have been removed after
-        the discussion ended.
+        The link may be outdated, disabled, or removed after the discussion
+        ended.
       </p>
       <Link className="restaurant-button restaurant-button--dark" href="/">
         <ArrowLeft aria-hidden="true" size={17} />
