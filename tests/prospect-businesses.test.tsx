@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -24,6 +24,11 @@ import {
   generateMetadata,
   generateStaticParams,
 } from "../src/app/demo/[slug]/page";
+import {
+  sharedMedia,
+  sharedMediaItems,
+  sharedMediaPackIds,
+} from "../src/content/media/shared-media";
 
 const EXPECTED_PROSPECTS = {
   "sun-sing-express": "Sun Sing Express Chinese Food",
@@ -225,7 +230,7 @@ test("all prospect imagery is local, labelled sample media, and resolves", async
     const images = collectImages(business);
     assert.ok(images.length >= 3);
     for (const image of images) {
-      assert.match(image, /^\/(?:businesses|demo-placeholders)\//);
+      assert.match(image, /^\/(?:businesses|demo-media|demo-placeholders)\//);
       await readFile(path.join(process.cwd(), "public", image.slice(1)));
     }
 
@@ -236,6 +241,49 @@ test("all prospect imagery is local, labelled sample media, and resolves", async
     for (const match of alts) {
       const alt = JSON.parse(`{${match}}`) as Record<string, string>;
       assert.match(Object.values(alt)[0] || "", /^Sample concept image:/);
+    }
+  }
+});
+
+test("shared photoreal media is complete, local, unique, and reusable", async () => {
+  assert.equal(sharedMediaPackIds.length, 11);
+  assert.equal(sharedMediaItems.length, 22);
+  assert.equal(
+    new Set(sharedMediaItems.map(({ id }) => id)).size,
+    sharedMediaItems.length,
+  );
+  assert.equal(
+    new Set(sharedMediaItems.map(({ src }) => src)).size,
+    sharedMediaItems.length,
+  );
+
+  const manifestPaths = new Set(sharedMediaItems.map(({ src }) => src));
+  for (const packId of sharedMediaPackIds) {
+    assert.deepEqual(Object.keys(sharedMedia[packId]), ["hero", "detail"]);
+  }
+
+  const hashes: string[] = [];
+  for (const item of sharedMediaItems) {
+    assert.equal(item.generatedSampleMedia, true);
+    assert.equal(item.packId, item.id.replace(/-(?:hero|detail)$/, ""));
+    assert.match(item.src, /^\/demo-media\/photoreal\/[^/]+\/(?:hero|detail)\.webp$/);
+    assert.doesNotMatch(item.src, /^https?:|^\/\//);
+    assert.match(item.alt, /^Sample concept image:/);
+    assert.ok(item.usage.length);
+    const file = path.join(process.cwd(), "public", item.src.slice(1));
+    const bytes = await readFile(file);
+    const details = await stat(file);
+    assert.ok(details.size > 20_000);
+    assert.ok(details.size < 600_000);
+    hashes.push(createHash("sha256").update(bytes).digest("hex"));
+  }
+  assert.equal(new Set(hashes).size, hashes.length);
+
+  for (const business of prospects) {
+    for (const image of collectImages(business).filter((src) =>
+      src.startsWith("/demo-media/"),
+    )) {
+      assert.ok(manifestPaths.has(image as (typeof sharedMediaItems)[number]["src"]));
     }
   }
 });
@@ -304,6 +352,20 @@ test("only Nine80 promotes a verified external booking action and food stays hon
   }
 });
 
+test("mobile actions stay valid, concise, unique, and limited to three", () => {
+  for (const business of allBusinesses) {
+    const actions = getBusinessMobileActions(business);
+    assert.ok(actions.length <= 3);
+    assert.equal(new Set(actions.map(({ id }) => id)).size, actions.length);
+    assert.equal(new Set(actions.map(({ href }) => href)).size, actions.length);
+    for (const action of actions) {
+      assert.equal(action.mobile, true);
+      assert.ok(action.href);
+      assert.ok(action.label.length <= 30);
+    }
+  }
+});
+
 test("prospects contain no fabricated ratings, testimonials, or sensitive claims", () => {
   for (const business of prospects) {
     const source = JSON.stringify(business);
@@ -318,7 +380,7 @@ test("prospects contain no fabricated ratings, testimonials, or sensitive claims
   }
 });
 
-test("static generation includes 18 prospects and preserves all six templates", async () => {
+test("static generation includes all 18 prospects and all six templates", async () => {
   const generated = generateStaticParams().map(({ slug }) => slug);
   assert.equal(generated.length, 24);
   assert.deepEqual(new Set(generated), new Set(getBusinessSlugs()));
@@ -327,7 +389,7 @@ test("static generation includes 18 prospects and preserves all six templates", 
   );
   TEMPLATE_SLUGS.forEach((slug) => assert.ok(generated.includes(slug)));
 
-  for (const slug of Object.keys(EXPECTED_PROSPECTS)) {
+  for (const slug of generated) {
     const metadata = await generateMetadata({
       params: Promise.resolve({ slug }),
     });
@@ -337,6 +399,14 @@ test("static generation includes 18 prospects and preserves all six templates", 
       googleBot: { index: false, follow: false },
     });
   }
+
+  const missingMetadata = await generateMetadata({
+    params: Promise.resolve({ slug: "not-a-real-demo" }),
+  });
+  assert.deepEqual(missingMetadata.robots, {
+    index: false,
+    follow: false,
+  });
 });
 
 test("rendered prospect pages disclose the concept without secrets or negative site claims", () => {

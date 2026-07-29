@@ -485,7 +485,25 @@ function Invoke-ProductionSmokeTests {
         "/demo/luna-nail-studio",
         "/demo/piedmont-home-services",
         "/demo/cabarrus-style-house",
-        "/demo/queen-city-tax-advisory"
+        "/demo/queen-city-tax-advisory",
+        "/demo/sun-sing-express",
+        "/demo/not-just-franks",
+        "/demo/s-and-i-ice-cream",
+        "/demo/troutmans-bar-b-q",
+        "/demo/avenues-restaurant",
+        "/demo/odalys-panaderia-pasteleria",
+        "/demo/tacos-dona-felix",
+        "/demo/taqueria-el-gavilan-df",
+        "/demo/picos-tacos",
+        "/demo/uptown-grill-food-truck",
+        "/demo/el-nito-auto-repair",
+        "/demo/fno-race-cars-powder-coating",
+        "/demo/brother-auto-repair",
+        "/demo/quiceaneras-dresses",
+        "/demo/nine80-hair-studio",
+        "/demo/la-palma-supermarket",
+        "/demo/the-beauty-depot",
+        "/demo/b-and-k-beauty-5465"
     )
 
     foreach ($path in $paths) {

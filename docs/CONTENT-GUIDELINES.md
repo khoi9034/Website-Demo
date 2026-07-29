@@ -37,7 +37,7 @@ Keep license evidence outside the public asset folder. Never remove watermarks. 
 
 ## Safe placeholders
 
-Use abstract art, CSS treatments, neutral mock media, or clearly fictional examples. Label sample media and pricing. Do not imply a placeholder shows the prospect’s food, storefront, staff, customers, products, vehicles, projects, or completed work. Hide an unsupported section when a placeholder would mislead.
+Use generated concept photography, abstract art, CSS treatments, neutral mock media, or clearly fictional examples. Generated concept photography must remain local, unbranded, reusable, and visibly labelled as sample imagery; its alt text begins `Sample concept image:`. Do not imply a placeholder shows the prospect’s actual food, storefront, staff, customers, products, inventory, vehicles, projects, or completed work. Hide an unsupported section when a placeholder would mislead.
 
 ## Required concept notice
 

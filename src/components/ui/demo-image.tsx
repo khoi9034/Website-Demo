@@ -24,11 +24,12 @@ export function DemoImage({
   const [failedSrc, setFailedSrc] = useState<string>();
   const localSrc =
     src?.startsWith("/") && !src.startsWith("//") ? src : undefined;
+  const isSample = alt.startsWith("Sample concept image:");
 
   return (
     <div
       className={`restaurant-image demo-image ${className}`.trim()}
-      data-sample={!localSrc || localSrc === failedSrc ? "" : undefined}
+      data-sample={isSample ? "true" : undefined}
     >
       {localSrc && localSrc !== failedSrc ? (
         <Image
@@ -50,6 +51,9 @@ export function DemoImage({
           <ImageIcon aria-hidden="true" />
           <span>{sampleLabel}</span>
         </div>
+      )}
+      {isSample && localSrc && localSrc !== failedSrc && (
+        <span className="demo-image__sample-label">Sample concept imagery</span>
       )}
     </div>
   );

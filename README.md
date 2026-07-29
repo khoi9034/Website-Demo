@@ -48,6 +48,7 @@ src/presets/industries.ts        business-type defaults and section recommendati
 src/presets/layouts.ts           shared composition presets
 src/lib/themes.ts                CSS-variable design tokens
 public/businesses/[slug]/        media isolated to one business
+public/demo-media/photoreal/     22 generated, shared sample photographs
 public/demo-placeholders/shared/ 11 shared, repository-original sample-media packs
 scripts/                         safe create, list, validate, remove, and registry tools
 ```
@@ -104,7 +105,7 @@ and regenerates the marked registry. It never overwrites another demo.
 
 Edit only the business configuration and its matching media folder. The 18 bundled prospects use compact registry entries backed by `src/content/prospect-businesses.ts`; generated demos may remain self-contained. Keep the filename, configured slug, route, and folder identical. Use ISO dates (`YYYY-MM-DD`) and verify every visible fact and link.
 
-Save original, licensed, or owner-approved media under `public/businesses/[slug]/`, optimize it as WebP or AVIF, and provide meaningful alt text. Reference it as `/businesses/[slug]/filename.webp`. Shared neutral placeholders may use `/demo-placeholders/shared/[pack]/`. The bundled abstract SVGs are stored once and labelled as sample media. Never copy search, review-platform, directory, competitor, storefront, logo, or social-media images.
+Save original, licensed, or owner-approved media under `public/businesses/[slug]/`, optimize it as WebP or AVIF, and provide meaningful alt text. Reference it as `/businesses/[slug]/filename.webp`. Prospect concepts use the typed manifest in `src/content/media/shared-media.ts` and 22 generated sample photographs stored once under `public/demo-media/photoreal/`; the abstract SVG library remains available under `/demo-placeholders/shared/`. Generated media is not a photograph of any prospect, and every alt begins `Sample concept image:`. Never copy search, review-platform, directory, competitor, storefront, logo, or social-media images.
 
 Run validation after every edit:
 

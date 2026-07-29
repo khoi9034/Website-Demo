@@ -759,6 +759,15 @@ test("factory templates cover every industry preset branch", async () => {
 
 test("removal preview mutates nothing and confirmed removal stays isolated", async () => {
   const root = await tempProject();
+  const sharedMedia = path.join(
+    root,
+    "public",
+    "demo-media",
+    "photoreal",
+    "shared.webp",
+  );
+  await mkdir(path.dirname(sharedMedia), { recursive: true });
+  await writeFile(sharedMedia, "shared media");
   const created = await createBusinessDemo(
     { slug: "sample-cafe", name: "Sample Cafe", type: "cafe" },
     root,
@@ -776,6 +785,7 @@ test("removal preview mutates nothing and confirmed removal stays isolated", asy
   assert.equal(receipt.removed, true);
   await assert.rejects(access(created.config));
   await assert.rejects(access(created.assets));
+  await access(sharedMedia);
   assert.equal(
     await readFile(path.join(root, "src", "components", "shared.ts"), "utf8"),
     "shared",

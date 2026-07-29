@@ -75,6 +75,7 @@ function collectLocalReferences(value: unknown, found: Set<string>): void {
   if (typeof value === "string") {
     if (
       value.startsWith("/businesses/") ||
+      value.startsWith("/demo-media/") ||
       value.startsWith("/demo-placeholders/")
     ) {
       found.add(value);

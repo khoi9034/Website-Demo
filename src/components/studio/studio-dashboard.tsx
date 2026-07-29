@@ -18,7 +18,7 @@ import {
 
 const VIEW_STORAGE_KEY = "local-business-studio-view";
 const controlClass =
-  "min-h-11 w-full border border-stone-300 bg-white px-3 text-sm font-normal normal-case tracking-normal text-stone-900 outline-none focus-visible:ring-2 focus-visible:ring-[#7a4e28] dark:border-white/20 dark:bg-[#18211c] dark:text-stone-100";
+  "min-h-11 w-full border border-stone-300 bg-white px-3 text-base font-normal normal-case tracking-normal text-stone-900 outline-none focus-visible:ring-2 focus-visible:ring-[#7a4e28] dark:border-white/20 dark:bg-[#18211c] dark:text-stone-100 sm:text-sm";
 const secondaryButtonClass =
   "inline-flex min-h-11 items-center justify-center border border-stone-300 px-3 text-center text-xs font-semibold text-stone-700 transition hover:border-stone-500 hover:text-stone-950 focus-visible:ring-2 focus-visible:ring-[#7a4e28] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:text-stone-200 dark:hover:border-white/40 dark:hover:text-white";
 
@@ -217,7 +217,7 @@ function DemoActions({
     <div className="grid gap-2">
       {business.enabled ? (
         <>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             <a
               href={values.route}
               target="_blank"
@@ -244,7 +244,7 @@ function DemoActions({
             )}
           </div>
           {values.productionUrl && (
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               <a
                 href={values.productionUrl}
                 target="_blank"
@@ -272,7 +272,7 @@ function DemoActions({
           it.
         </p>
       )}
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid gap-2 sm:grid-cols-2">
         <CopyButton
           text={values.route}
           description={`Copy route for ${business.name}`}

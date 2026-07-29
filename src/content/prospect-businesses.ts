@@ -10,6 +10,10 @@ import {
   type SectionId,
   type ThemeName,
 } from "@/lib/business-schema";
+import {
+  getSharedMediaPack,
+  type SharedMediaPackId,
+} from "@/content/media/shared-media";
 
 const DAYS = [
   "Monday",
@@ -68,7 +72,8 @@ type ProspectDefinition = Readonly<{
   primaryActionLabel: string;
   primaryTarget: "menu" | "services" | "products" | "inquiry" | "directions";
   secondaryTarget?: "call" | "work";
-  mediaPack: string;
+  mediaPack: SharedMediaPackId;
+  heroMedia?: "hero" | "detail";
   mediaSubject: string;
   palette: BrandPalette;
   paletteSource: PaletteSource;
@@ -122,10 +127,11 @@ function buildHours(
 }
 
 function buildProspect(definition: ProspectDefinition): BusinessConfig {
-  const heroImage = `/demo-placeholders/shared/${definition.mediaPack}/hero.svg`;
-  const detailImage = `/demo-placeholders/shared/${definition.mediaPack}/detail.svg`;
-  const featureImage = `/demo-placeholders/shared/${definition.mediaPack}/feature.svg`;
-  const conceptImages = [heroImage, detailImage, featureImage] as const;
+  const mediaPack = getSharedMediaPack(definition.mediaPack);
+  const heroMedia = mediaPack[definition.heroMedia || "hero"];
+  const detailMedia =
+    mediaPack[definition.heroMedia === "detail" ? "hero" : "detail"];
+  const conceptImages = [heroMedia, detailMedia] as const;
   const bookingLink =
     definition.content.kind === "beauty"
       ? definition.socials?.find(({ platform }) => platform === "Booking")
@@ -285,26 +291,22 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
         `This unofficial concept presents ${definition.name} with a focused, mobile-friendly path to representative information and verified public contact details.`,
         "The words, categories, media, hours, and availability shown here remain samples or public-directory references until the owner approves them.",
       ],
-      image: detailImage,
-      imageAlt: `Sample concept image: abstract ${definition.mediaSubject} editorial composition`,
+      image: detailMedia.src,
+      imageAlt: detailMedia.alt,
     },
     gallery: [
       {
-        src: heroImage,
-        alt: `Sample concept image: abstract ${definition.mediaSubject} hero composition`,
-        caption: "Sample imagery — not a photo of this business or its offerings",
+        src: heroMedia.src,
+        alt: heroMedia.alt,
+        caption:
+          "Representative image — generated sample media, not a photo of this business",
         sample: true,
       },
       {
-        src: detailImage,
-        alt: `Sample concept image: abstract ${definition.mediaSubject} detail composition`,
-        caption: "Shared concept artwork for layout review",
-        sample: true,
-      },
-      {
-        src: featureImage,
-        alt: `Sample concept image: editorial ${definition.mediaSubject} feature composition`,
-        caption: "Reusable sample artwork for category storytelling",
+        src: detailMedia.src,
+        alt: detailMedia.alt,
+        caption:
+          "Sample concept imagery — photography will be replaced with owner-approved media",
         sample: true,
       },
     ],
@@ -385,13 +387,14 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
           : "Unofficial website concept",
       heading: definition.heroHeading,
       text: definition.heroText,
-      image: heroImage,
-      imageAlt: `Sample concept image: abstract ${definition.mediaSubject} composition`,
+      image: heroMedia.src,
+      imageAlt: heroMedia.alt,
       primaryAction,
       secondaryAction,
       trustNote:
         "No pricing, inventory, credentials, results, or availability is claimed.",
-      announcement: "Sample content and shared concept media",
+      announcement:
+        "Sample concept imagery — photography will be replaced with owner-approved media",
       availabilityNote:
         definition.locationNote ||
         "Hours and details require owner confirmation.",
@@ -493,12 +496,15 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
                       name: category,
                       description:
                         "Representative layout only; dishes, ingredients, prices, and availability require owner approval.",
-                      image: index < 3 ? conceptImages[index] : undefined,
-                      imageAlt:
-                        index < 3
-                          ? `Sample concept image: abstract ${definition.mediaSubject} category composition`
+                      image:
+                        index < conceptImages.length
+                          ? conceptImages[index].src
                           : undefined,
-                      featured: index < 3,
+                      imageAlt:
+                        index < conceptImages.length
+                          ? conceptImages[index].alt
+                          : undefined,
+                      featured: index < conceptImages.length,
                     },
                   ],
                 }),
@@ -524,12 +530,15 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
                   categoryId: `sample-${index + 1}`,
                   description:
                     "Representative merchandising space; products, brands, prices, and stock are not claimed.",
-                  image: index < 3 ? conceptImages[index] : undefined,
-                  imageAlt:
-                    index < 3
-                      ? `Sample concept image: abstract ${definition.mediaSubject} product composition`
+                  image:
+                    index < conceptImages.length
+                      ? conceptImages[index].src
                       : undefined,
-                  featured: index < 3,
+                  imageAlt:
+                    index < conceptImages.length
+                      ? conceptImages[index].alt
+                      : undefined,
+                  featured: index < conceptImages.length,
                   sample: true,
                   available: "unknown",
                 }),
@@ -579,22 +588,17 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
     Object.assign(common, {
       projects: [
         {
-          src: heroImage,
-          alt: `Sample concept image: abstract ${definition.mediaSubject} project composition`,
+          src: heroMedia.src,
+          alt: heroMedia.alt,
           caption:
             "Sample project presentation — not completed customer work or a claimed result",
           sample: true,
         },
         {
-          src: detailImage,
-          alt: `Sample concept image: abstract ${definition.mediaSubject} detail composition`,
-          caption: "Shared concept artwork for project-layout review",
-          sample: true,
-        },
-        {
-          src: featureImage,
-          alt: `Sample concept image: editorial ${definition.mediaSubject} feature composition`,
-          caption: "Reusable sample artwork for project storytelling",
+          src: detailMedia.src,
+          alt: detailMedia.alt,
+          caption:
+            "Generated sample media for project-layout review, not completed customer work",
           sample: true,
         },
       ],
@@ -736,7 +740,7 @@ const definitions = [
     primaryActionLabel: "View Sample Menu",
     primaryTarget: "menu",
     secondaryTarget: "call",
-    mediaPack: "food-american",
+    mediaPack: "food-american-grill",
     mediaSubject: "hot-dog shop",
     palette: {
       primary: "#C82B2B",
@@ -910,7 +914,8 @@ const definitions = [
     primaryActionLabel: "View Sample Menu",
     primaryTarget: "menu",
     secondaryTarget: "call",
-    mediaPack: "food-american",
+    mediaPack: "food-american-grill",
+    heroMedia: "detail",
     mediaSubject: "neighborhood dining",
     palette: {
       primary: "#6F2738",
@@ -1045,6 +1050,7 @@ const definitions = [
     primaryTarget: "menu",
     secondaryTarget: "call",
     mediaPack: "food-tacos",
+    heroMedia: "detail",
     mediaSubject: "taco street-food",
     palette: {
       primary: "#B8431F",
@@ -1200,7 +1206,8 @@ const definitions = [
     primaryActionLabel: "View Sample Menu",
     primaryTarget: "menu",
     secondaryTarget: "call",
-    mediaPack: "food-american",
+    mediaPack: "food-american-grill",
+    heroMedia: "detail",
     mediaSubject: "urban grill food-truck",
     palette: {
       primary: "#121212",
@@ -1303,6 +1310,7 @@ const definitions = [
     primaryTarget: "inquiry",
     secondaryTarget: "work",
     mediaPack: "automotive",
+    heroMedia: "detail",
     mediaSubject: "custom automotive and powder coating",
     palette: {
       primary: "#101114",
@@ -1475,7 +1483,7 @@ const definitions = [
     primaryActionLabel: "Request an Appointment",
     primaryTarget: "inquiry",
     secondaryTarget: "call",
-    mediaPack: "hair-beauty",
+    mediaPack: "hair-salon",
     mediaSubject: "hair studio",
     palette: {
       primary: "#121212",
@@ -1542,7 +1550,7 @@ const definitions = [
     primaryActionLabel: "Visit the Store",
     primaryTarget: "directions",
     secondaryTarget: "call",
-    mediaPack: "retail-market",
+    mediaPack: "grocery-market",
     mediaSubject: "neighborhood market",
     palette: {
       primary: "#C62828",
@@ -1608,7 +1616,7 @@ const definitions = [
     primaryActionLabel: "Explore Product Categories",
     primaryTarget: "products",
     secondaryTarget: "call",
-    mediaPack: "beauty-supply",
+    mediaPack: "beauty-retail",
     mediaSubject: "beauty supply",
     palette: {
       primary: "#B91C1C",
@@ -1666,7 +1674,8 @@ const definitions = [
     primaryActionLabel: "Explore Product Categories",
     primaryTarget: "products",
     secondaryTarget: "call",
-    mediaPack: "beauty-supply",
+    mediaPack: "beauty-retail",
+    heroMedia: "detail",
     mediaSubject: "beauty retail",
     palette: {
       primary: "#B5232A",

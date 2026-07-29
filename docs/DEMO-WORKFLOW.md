@@ -33,7 +33,7 @@ Odalys is an alternative redesign because an existing public website was verifie
 
 ## Shared static imagery
 
-Prospects reuse repository-original SVG packs under `public/demo-placeholders/shared/`. Every alt description begins with `Sample concept image:` and every visual is presented as sample media, not as the prospect’s real food, store, staff, products, vehicles, or completed work. Do not download public photos or logos. Add owner-approved media to the matching `public/businesses/[slug]/` folder later.
+Prospects reference the typed manifest in `src/content/media/shared-media.ts`, which resolves reusable generated WebP packs under `public/demo-media/photoreal/`. The abstract SVG packs under `public/demo-placeholders/shared/` remain reusable fallbacks. Every alt description begins with `Sample concept image:` and every visual is presented as generated sample media, not as the prospect’s real food, store, staff, products, vehicles, inventory, or completed work. Do not download public photos or logos. Add owner-approved media to the matching `public/businesses/[slug]/` folder later.
 
 ## One-project publishing
 
