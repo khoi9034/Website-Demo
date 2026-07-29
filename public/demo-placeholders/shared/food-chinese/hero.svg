@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract Chinese takeout concept artwork</title>
+  <desc id="desc">Original sample composition of bowls, chopstick-like lines, and geometric steam.</desc>
+  <rect width="1200" height="800" fill="#A51F24"/>
+  <circle cx="920" cy="150" r="220" fill="#D8A62B"/>
+  <path d="M110 575h610c-34 118-133 177-305 177S144 693 110 575Z" fill="#FFF3DB"/>
+  <path d="M245 520c-55-105 80-112 28-220M405 510c-55-105 80-112 28-220M565 520c-55-105 80-112 28-220" fill="none" stroke="#FFF3DB" stroke-linecap="round" stroke-width="26"/>
+  <path d="m760 250 330-110M790 305l330-110" stroke="#171717" stroke-linecap="round" stroke-width="22"/>
+  <text x="1060" y="728" fill="#FFF3DB" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

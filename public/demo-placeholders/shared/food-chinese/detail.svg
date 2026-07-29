@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract takeout detail concept artwork</title>
+  <desc id="desc">Original sample composition of a folded carton, circular seal, and rice-like dots.</desc>
+  <rect width="1200" height="800" fill="#FFF3DB"/>
+  <path d="M345 215h510l-65 430H410Z" fill="#A51F24"/>
+  <path d="m345 215 140-95h230l140 95M465 120l50 95m220-95-50 95" fill="none" stroke="#171717" stroke-linejoin="round" stroke-width="20"/>
+  <circle cx="600" cy="405" r="105" fill="#D8A62B"/>
+  <g fill="#171717"><circle cx="550" cy="370" r="12"/><circle cx="620" cy="355" r="12"/><circle cx="660" cy="415" r="12"/><circle cx="575" cy="445" r="12"/></g>
+  <text x="1060" y="730" fill="#171717" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

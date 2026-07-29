@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract barbecue concept artwork</title>
+  <desc id="desc">Original sample composition of warm brick blocks, smoke lines, and a round serving plate.</desc>
+  <rect width="1200" height="800" fill="#24211E"/>
+  <g fill="#7B2424"><rect x="0" y="520" width="270" height="120"/><rect x="300" y="520" width="270" height="120"/><rect x="600" y="520" width="270" height="120"/><rect x="900" y="520" width="300" height="120"/><rect x="150" y="660" width="270" height="140"/><rect x="450" y="660" width="270" height="140"/><rect x="750" y="660" width="270" height="140"/></g>
+  <circle cx="860" cy="300" r="205" fill="#F1E2CC"/>
+  <circle cx="860" cy="300" r="130" fill="#6B4328"/>
+  <path d="M195 455c-120-130 150-135 25-300M390 455c-120-130 150-135 25-300M585 455c-120-130 150-135 25-300" fill="none" stroke="#F1E2CC" stroke-linecap="round" stroke-width="26"/>
+  <text x="1120" y="100" fill="#F1E2CC" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

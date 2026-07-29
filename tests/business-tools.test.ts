@@ -440,7 +440,24 @@ test("validates action semantics, nested references, and auto-hidden targets", (
 });
 
 test("requires verification for real-business trust-sensitive claims", () => {
-  const real = { ...minimalBusiness("contractor"), fictional: false };
+  const asProspect = (business: ReturnType<typeof minimalBusiness>) => ({
+    ...business,
+    fictional: false,
+    conceptPositioning: "new-site-concept",
+    verificationStatus: "public-facts-owner-confirmation-required",
+    brand: {
+      wordmark: "text",
+      palette: {
+        primary: "#112233",
+        secondary: "#445566",
+        accent: "#778899",
+        surface: "#ffffff",
+        text: "#111111",
+      },
+      paletteSource: "industry-fallback",
+    },
+  });
+  const real = asProspect(minimalBusiness("contractor"));
   assert.throws(
     () => businessSchema.parse({ ...real, establishedYear: 2010 }),
     /established years must be explicitly verified/,
@@ -483,8 +500,7 @@ test("requires verification for real-business trust-sensitive claims", () => {
   assert.throws(
     () =>
       businessSchema.parse({
-        ...minimalBusiness("nail-salon"),
-        fictional: false,
+        ...asProspect(minimalBusiness("nail-salon")),
         beauty: { productBrands: ["Example Brand"] },
       }),
     /product brands must be explicitly verified/,
@@ -517,8 +533,7 @@ test("requires verification for real-business trust-sensitive claims", () => {
   );
 
   const verifiedBrands = businessSchema.parse({
-    ...minimalBusiness("nail-salon"),
-    fictional: false,
+    ...asProspect(minimalBusiness("nail-salon")),
     beauty: {
       productBrands: {
         items: ["Owner-confirmed Brand"],
@@ -830,13 +845,13 @@ test("validator detects slug-to-file mismatch and duplicate configured slugs", a
   assert.ok(errors.some((error) => error.includes("duplicate configured slug")));
 });
 
-test("the six required starter configurations and registry validate together", async () => {
+test("the six required starter configurations remain valid in the expanded registry", async () => {
   const errors = await validateBusinessDemos(REPOSITORY_ROOT, true);
   assert.deepEqual(errors, []);
 
   const businesses = await loadConfiguredBusinesses(REPOSITORY_ROOT);
   const bySlug = new Map(businesses.map((business) => [business.slug, business]));
-  assert.equal(bySlug.size, 6);
+  assert.equal(bySlug.size, 24);
   assert.ok(businesses.every((business) => !business.common.trust));
 
   const lotus = bySlug.get("lotus-table");

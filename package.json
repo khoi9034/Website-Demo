@@ -11,12 +11,19 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test tests/*.test.ts tests/*.test.tsx",
     "demo:new": "tsx scripts/create-business-demo.ts",
     "demo:list": "tsx scripts/list-business-demos.ts",
     "demo:validate": "tsx scripts/validate-business-demos.ts",
     "demo:remove": "tsx scripts/remove-business-demo.ts",
-    "demo:registry": "tsx scripts/generate-business-registry.ts"
+    "demo:registry": "tsx scripts/generate-business-registry.ts",
+    "vercel:setup": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/vercel-setup.ps1",
+    "vercel:whoami": "npx --yes vercel@latest whoami",
+    "vercel:status": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/vercel-status.ps1",
+    "vercel:open": "npx --yes vercel@latest open",
+    "vercel:self-check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/vercel-self-check.ps1",
+    "deploy:preview": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/vercel-deploy.ps1 -Environment Preview",
+    "deploy:production": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/vercel-deploy.ps1 -Environment Production"
   },
   "engines": {
     "node": ">=20.9.0"

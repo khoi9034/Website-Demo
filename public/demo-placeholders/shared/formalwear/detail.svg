@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract fitting-room detail concept artwork</title>
+  <desc id="desc">Original sample composition of mirrors, fabric-like folds, and champagne accents.</desc>
+  <rect width="1200" height="800" fill="#FFF8ED"/>
+  <rect x="145" y="95" width="380" height="610" rx="190" fill="#4D2748"/>
+  <rect x="675" y="95" width="380" height="610" rx="190" fill="#A52C69"/>
+  <path d="M335 210 245 590h180Zm530 0-90 380h180Z" fill="#D8BC83"/>
+  <path d="M600 90v620" stroke="#34202F" stroke-width="10"/>
+  <text x="1100" y="750" fill="#34202F" font-family="Georgia, serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

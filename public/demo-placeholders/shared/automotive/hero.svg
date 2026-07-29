@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract automotive service concept artwork</title>
+  <desc id="desc">Original sample composition of a vehicle profile, diagnostic lines, and workshop geometry.</desc>
+  <rect width="1200" height="800" fill="#15171A"/>
+  <path d="M185 510h830l-90-210H395L270 390Z" fill="#9CA5AB"/>
+  <path d="M405 300h350l120 210H280Z" fill="#F4F5F5"/>
+  <path d="M485 330h220l75 125H410Z" fill="#1676C5"/>
+  <circle cx="385" cy="535" r="95" fill="#101114" stroke="#F06B25" stroke-width="28"/>
+  <circle cx="835" cy="535" r="95" fill="#101114" stroke="#F06B25" stroke-width="28"/>
+  <path d="M105 165h310m370 0h310M105 225h215m560 0h215" stroke="#C62B2B" stroke-linecap="round" stroke-width="18"/>
+  <text x="1100" y="735" fill="#F4F5F5" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

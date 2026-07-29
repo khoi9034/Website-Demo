@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract taco street-food concept artwork</title>
+  <desc id="desc">Original sample composition of energetic wedges, circles, and mobile street-food stripes.</desc>
+  <rect width="1200" height="800" fill="#FFF0D3"/>
+  <path d="m0 0 450 400L0 800Zm1200 0L750 400l450 400Z" fill="#D85A2B"/>
+  <circle cx="600" cy="400" r="270" fill="#2D6B45"/>
+  <path d="M385 440a220 220 0 0 1 430 0Z" fill="#D9A53B"/>
+  <path d="M420 440h360" stroke="#1F2521" stroke-linecap="round" stroke-width="28"/>
+  <g fill="#C53E31"><circle cx="500" cy="380" r="25"/><circle cx="600" cy="345" r="25"/><circle cx="700" cy="380" r="25"/></g>
+  <text x="1100" y="740" fill="#1F2521" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract hair and beauty concept artwork</title>
+  <desc id="desc">Original sample composition of flowing strands, product-like cylinders, and polished color blocks.</desc>
+  <rect width="1200" height="800" fill="#F5F5F2"/>
+  <path d="M0 0h520v800H0Z" fill="#121212"/>
+  <path d="M100 700C80 330 360 505 305 100M250 700c-20-370 260-195 205-600M400 700c-20-370 260-195 205-600" fill="none" stroke="#CC3D82" stroke-linecap="round" stroke-width="42"/>
+  <rect x="690" y="290" width="140" height="330" rx="35" fill="#1E6B55"/>
+  <rect x="870" y="200" width="150" height="420" rx="35" fill="#B83B7C"/>
+  <rect x="715" y="215" width="90" height="85" rx="20" fill="#C99A43"/>
+  <rect x="900" y="110" width="90" height="100" rx="20" fill="#BFC5C8"/>
+  <text x="1100" y="735" fill="#171717" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

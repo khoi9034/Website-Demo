@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract American quick-service concept artwork</title>
+  <desc id="desc">Original sample composition of bold stripes, a tray, and rounded food-inspired forms.</desc>
+  <rect width="1200" height="800" fill="#F3EBDD"/>
+  <path d="M0 0h350L0 350Zm1200 800H850l350-350Z" fill="#C82B2B"/>
+  <rect x="235" y="220" width="730" height="390" rx="70" fill="#151515"/>
+  <path d="M340 420c0-86 70-156 156-156h208c86 0 156 70 156 156" fill="#D9A520"/>
+  <path d="M330 440h540c0 76-62 138-138 138H468c-76 0-138-62-138-138Z" fill="#F3EBDD"/>
+  <text x="1080" y="90" fill="#151515" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

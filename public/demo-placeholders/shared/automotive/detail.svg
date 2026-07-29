@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract automotive project concept artwork</title>
+  <desc id="desc">Original sample composition of a wheel, powder-like dots, and technical grid lines.</desc>
+  <rect width="1200" height="800" fill="#F2F4F5"/>
+  <g stroke="#A7B0B8" stroke-width="3"><path d="M0 160h1200M0 320h1200M0 480h1200M0 640h1200"/><path d="M200 0v800M400 0v800M600 0v800M800 0v800M1000 0v800"/></g>
+  <circle cx="430" cy="400" r="260" fill="#172C4B"/>
+  <circle cx="430" cy="400" r="155" fill="#F2F4F5"/>
+  <circle cx="430" cy="400" r="62" fill="#C53131"/>
+  <g fill="#F06B25"><circle cx="790" cy="250" r="44"/><circle cx="930" cy="355" r="68"/><circle cx="775" cy="510" r="80"/><circle cx="1015" cy="585" r="36"/></g>
+  <text x="1100" y="735" fill="#15171A" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

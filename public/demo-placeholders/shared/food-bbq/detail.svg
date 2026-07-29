@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract smokehouse detail concept artwork</title>
+  <desc id="desc">Original sample composition of a serving board and rhythmic smoke bands.</desc>
+  <rect width="1200" height="800" fill="#F1E2CC"/>
+  <rect x="135" y="260" width="930" height="360" rx="60" fill="#6B4328"/>
+  <circle cx="980" cy="440" r="42" fill="#F1E2CC"/>
+  <path d="M240 480c110-180 220 180 330 0s220 180 330 0" fill="none" stroke="#7B2424" stroke-linecap="round" stroke-width="48"/>
+  <path d="M245 190c80-105 160 105 240 0s160 105 240 0 160 105 240 0" fill="none" stroke="#24211E" stroke-linecap="round" stroke-width="20"/>
+  <text x="1100" y="735" fill="#24211E" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

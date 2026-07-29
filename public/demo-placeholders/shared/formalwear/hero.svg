@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract formalwear concept artwork</title>
+  <desc id="desc">Original sample composition of elegant garment-like silhouettes, arches, and fine gold lines.</desc>
+  <rect width="1200" height="800" fill="#34202F"/>
+  <path d="M0 800V360C0 160 160 0 360 0h160v800Z" fill="#4D2748"/>
+  <path d="M715 675 850 235l135 440Z" fill="#A52C69"/>
+  <path d="M850 235v-90m-90 55c28-55 152-55 180 0" fill="none" stroke="#D8BC83" stroke-linecap="round" stroke-width="18"/>
+  <path d="M140 650h420M140 595h330M140 540h245" stroke="#D8BC83" stroke-linecap="round" stroke-width="12"/>
+  <text x="1100" y="735" fill="#FFF8ED" font-family="Georgia, serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

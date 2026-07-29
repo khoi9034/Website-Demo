@@ -141,7 +141,9 @@ function FormSection({
           submitLabel={form.submitLabel}
           messageLabel={
             form.purpose === "product-inquiry"
-              ? "What product or fitting are you interested in?"
+              ? business.businessType === "formalwear"
+                ? "What product or fitting are you interested in?"
+                : "What product category are you looking for?"
               : form.purpose.includes("quote") ||
                   form.purpose.includes("estimate")
                 ? "Tell us about the work"

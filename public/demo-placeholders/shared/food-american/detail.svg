@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract neighborhood dining concept artwork</title>
+  <desc id="desc">Original sample composition of a checked table, plate, and simple place setting.</desc>
+  <rect width="1200" height="800" fill="#151515"/>
+  <g fill="#C82B2B"><rect x="0" y="0" width="200" height="200"/><rect x="400" y="0" width="200" height="200"/><rect x="800" y="0" width="200" height="200"/><rect x="200" y="200" width="200" height="200"/><rect x="600" y="200" width="200" height="200"/><rect x="1000" y="200" width="200" height="200"/></g>
+  <rect y="400" width="1200" height="400" fill="#F3EBDD"/>
+  <circle cx="580" cy="580" r="170" fill="#D9A520"/>
+  <circle cx="580" cy="580" r="105" fill="#F3EBDD" stroke="#151515" stroke-width="18"/>
+  <path d="M860 455v260m-55-260v110h110V455" fill="none" stroke="#151515" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"/>
+  <text x="1120" y="750" fill="#151515" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

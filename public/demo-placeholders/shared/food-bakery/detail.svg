@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract bakery detail concept artwork</title>
+  <desc id="desc">Original sample composition of layered trays and round dessert-inspired forms.</desc>
+  <rect width="1200" height="800" fill="#4A3028"/>
+  <rect x="135" y="565" width="930" height="45" rx="22" fill="#C89B45"/>
+  <path d="M210 565V335h250v230M500 565V245h300v320M840 565V385h150v180" fill="#FFF1DA"/>
+  <circle cx="335" cy="335" r="125" fill="#D95B79"/>
+  <circle cx="650" cy="245" r="150" fill="#9B3D5B"/>
+  <circle cx="915" cy="385" r="75" fill="#77B7D5"/>
+  <text x="1090" y="725" fill="#FFF1DA" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

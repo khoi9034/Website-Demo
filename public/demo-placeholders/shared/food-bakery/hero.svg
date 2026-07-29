@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract bakery and dessert concept artwork</title>
+  <desc id="desc">Original sample composition of soft arches, a pastry-like spiral, and editorial lines.</desc>
+  <rect width="1200" height="800" fill="#FFF1DA"/>
+  <path d="M0 800V420C0 188 188 0 420 0h80v800Z" fill="#9B3D5B"/>
+  <path d="M700 580c0-180 146-326 326-326h174v546H700Z" fill="#C89B45"/>
+  <path d="M265 515c0-120 97-217 217-217s217 97 217 217-97 217-217 217-217-97-217-217Zm105 0a112 112 0 1 0 224 0 112 112 0 0 0-224 0Z" fill="#4A3028" fill-rule="evenodd"/>
+  <path d="M770 165h300M770 215h210" stroke="#4A3028" stroke-linecap="round" stroke-width="14"/>
+  <text x="1120" y="735" fill="#4A3028" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

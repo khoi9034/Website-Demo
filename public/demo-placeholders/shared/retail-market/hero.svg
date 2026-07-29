@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract neighborhood market concept artwork</title>
+  <desc id="desc">Original sample composition of a market awning, basket grid, and colorful produce-like circles.</desc>
+  <rect width="1200" height="800" fill="#FAFAF7"/>
+  <path d="M0 0h1200v230H0Z" fill="#C62828"/>
+  <path d="M0 230h1200" stroke="#2456A4" stroke-dasharray="120 80" stroke-width="110"/>
+  <path d="M230 420h740l-80 260H310Z" fill="#2456A4"/>
+  <path d="M330 355h540" stroke="#202020" stroke-linecap="round" stroke-width="28"/>
+  <g fill="#2E7B46"><circle cx="405" cy="500" r="62"/><circle cx="560" cy="540" r="72"/><circle cx="735" cy="500" r="62"/></g>
+  <g fill="#D4A33A"><circle cx="485" cy="590" r="45"/><circle cx="650" cy="590" r="45"/></g>
+  <text x="1100" y="745" fill="#202020" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+</svg>

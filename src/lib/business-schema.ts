@@ -101,6 +101,28 @@ export const businessStatuses = [
 
 export const studioVisibilities = ["listed", "unlisted"] as const;
 
+export const conceptPositionings = [
+  "new-site-concept",
+  "alternative-redesign",
+] as const;
+
+export const verificationStatuses = [
+  "public-facts-owner-confirmation-required",
+  "owner-confirmed",
+] as const;
+
+export const paletteSources = [
+  "public-signage",
+  "existing-public-branding",
+  "industry-fallback",
+  "owner-confirmed",
+] as const;
+
+export const nameStatuses = [
+  "public-listing",
+  "owner-confirmation-required",
+] as const;
+
 export const sectionIds = [
   "featured",
   "services",
@@ -200,6 +222,20 @@ const safeColor = z
     "Theme colors must be hex, rgb(a), or hsl(a) values.",
   )
   .optional();
+const safeHexColor = z
+  .string()
+  .trim()
+  .regex(/^#[\da-f]{6}$/i, "Brand palette colors must use six-digit hex.");
+
+export const brandPaletteSchema = z
+  .object({
+    primary: safeHexColor,
+    secondary: safeHexColor,
+    accent: safeHexColor,
+    surface: safeHexColor,
+    text: safeHexColor,
+  })
+  .strict();
 const safeFont = z
   .string()
   .trim()
@@ -792,6 +828,9 @@ const baseShape = {
   lastUpdated: z.iso.date(),
   studioVisibility: z.enum(studioVisibilities),
   enabled: z.boolean(),
+  conceptPositioning: z.enum(conceptPositionings).optional(),
+  verificationStatus: z.enum(verificationStatuses).optional(),
+  nameStatus: z.enum(nameStatuses).optional(),
   disclosure: z.literal(REQUIRED_DISCLOSURE),
   brand: z
     .object({
@@ -808,6 +847,8 @@ const baseShape = {
       imageTreatment: z
         .enum(["natural", "soft", "high-contrast", "monochrome"])
         .optional(),
+      palette: brandPaletteSchema.optional(),
+      paletteSource: z.enum(paletteSources).optional(),
     })
     .strict()
     .default({ wordmark: "text" }),
@@ -1128,6 +1169,28 @@ export const businessSchema = z
     }
 
     if (!business.fictional) {
+      if (!business.conceptPositioning) {
+        context.addIssue({
+          code: "custom",
+          path: ["conceptPositioning"],
+          message: "Non-fictional concepts require a positioning.",
+        });
+      }
+      if (!business.verificationStatus) {
+        context.addIssue({
+          code: "custom",
+          path: ["verificationStatus"],
+          message: "Non-fictional concepts require a verification status.",
+        });
+      }
+      if (!business.brand.palette || !business.brand.paletteSource) {
+        context.addIssue({
+          code: "custom",
+          path: ["brand"],
+          message:
+            "Non-fictional concepts require a validated palette and palette source.",
+        });
+      }
       if (typeof business.establishedYear === "number") {
         context.addIssue({
           code: "custom",
@@ -1177,10 +1240,15 @@ export type LayoutPresetName = (typeof layoutPresetNames)[number];
 export type ThemeName = (typeof themeNames)[number];
 export type BusinessStatus = (typeof businessStatuses)[number];
 export type StudioVisibility = (typeof studioVisibilities)[number];
+export type ConceptPositioning = (typeof conceptPositionings)[number];
+export type VerificationStatus = (typeof verificationStatuses)[number];
+export type PaletteSource = (typeof paletteSources)[number];
+export type NameStatus = (typeof nameStatuses)[number];
 export type SectionId = (typeof sectionIds)[number];
 export type ActionKind = (typeof actionKinds)[number];
 export type FormPurpose = (typeof formPurposes)[number];
 export type ActionConfig = z.infer<typeof actionSchema>;
 export type FormConfig = z.infer<typeof formSchema>;
 export type ThemeOverrides = z.infer<typeof themeOverridesSchema>;
+export type BrandPalette = z.infer<typeof brandPaletteSchema>;
 export type HoursConfig = z.infer<typeof hoursSchema>;

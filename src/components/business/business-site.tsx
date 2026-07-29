@@ -51,11 +51,13 @@ export function BusinessSite({ business }: { business: BusinessConfig }) {
   const actions = Object.keys(business.actions)
     .map((id) => resolvePublicAction(id))
     .filter((action): action is PublicAction => Boolean(action));
-  const preferredMobile = getVisibleActions(
-    business,
-    "mobile",
-    preset.mobileActions,
-  );
+  const preferredMobile = getVisibleActions(business, "mobile", [
+    ...new Set(
+      [business.hero.primaryAction, ...preset.mobileActions].filter(
+        (id): id is string => Boolean(id),
+      ),
+    ),
+  ]);
   const mobileActions = [
     ...preferredMobile,
     ...getVisibleActions(business, "mobile").filter(
@@ -98,6 +100,7 @@ export function BusinessSite({ business }: { business: BusinessConfig }) {
       data-layout={business.layoutPreset}
       data-theme={business.theme}
       data-preset={business.industryPreset}
+      data-prospect={business.fictional ? undefined : "true"}
       data-accent-treatment={business.brand.accentTreatment}
       data-typography-preset={business.brand.typographyPreset}
       data-image-treatment={business.brand.imageTreatment}
@@ -105,6 +108,7 @@ export function BusinessSite({ business }: { business: BusinessConfig }) {
         getThemeStyle(
           business.theme,
           business.brand.themeOverrides,
+          business.brand.palette,
         ) as CSSProperties
       }
     >

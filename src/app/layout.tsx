@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { deploymentInfo } from "@/lib/deployment-info";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,14 +13,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const vercelHost =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const description =
   "A reusable studio for creating configuration-driven local business website concepts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    vercelHost ? `https://${vercelHost}` : "http://localhost:3000",
+    deploymentInfo.productionUrl ??
+      deploymentInfo.currentUrl ??
+      "http://localhost:3000",
   ),
   title: {
     default: "Local Business Demo Studio",
