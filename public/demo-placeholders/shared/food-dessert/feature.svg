@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: dessert flavor feature</title>
+  <desc id="desc">Original placeholder artwork with three framed flavor-inspired compositions, pastel scoops, cones, and graphic toppings.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EF"/><stop offset="1" stop-color="#E4CFC7"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#3F2037" flood-opacity=".3"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#paper)"/>
+  <path d="M0 0h1200v145H0Z" fill="#5B3652"/>
+  <circle cx="1105" cy="735" r="300" fill="#E9B84F" opacity=".34"/>
+  <g filter="url(#shadow)">
+    <rect x="111" y="205" width="286" height="410" rx="42" fill="#D9719E"/>
+    <rect x="457" y="175" width="286" height="470" rx="42" fill="#5FB09B"/>
+    <rect x="803" y="205" width="286" height="410" rx="42" fill="#E4B24C"/>
+    <circle cx="254" cy="342" r="89" fill="#FFF6ED"/><path d="m181 414 73 153 73-153Z" fill="#BF813C"/>
+    <circle cx="600" cy="326" r="96" fill="#F3C35C"/><path d="m522 405 78 170 78-170Z" fill="#FFF6ED"/>
+    <circle cx="946" cy="342" r="89" fill="#AB5A91"/><path d="m873 414 73 153 73-153Z" fill="#FFF6ED"/>
+    <g fill="#713C67"><circle cx="222" cy="322" r="10"/><circle cx="276" cy="300" r="10"/><circle cx="622" cy="304" r="10"/><circle cx="923" cy="318" r="10"/></g>
+  </g>
+  <rect x="826" y="670" width="283" height="70" rx="35" fill="#5A3651"/>
+  <text x="968" y="715" fill="#FFF6ED" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE FEATURE</text>
+</svg>

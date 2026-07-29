@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: colorful dessert counter detail</title>
+  <desc id="desc">Original placeholder artwork with a display counter, scoop-inspired forms, serving cups, and friendly pastel color blocks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#633750"/><stop offset="1" stop-color="#251824"/></linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8EF"/><stop offset="1" stop-color="#DDC6BD"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#110911" flood-opacity=".56"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="100" cy="92" r="265" fill="#DD729D" opacity=".34"/>
+  <g filter="url(#shadow)">
+    <rect x="102" y="120" width="996" height="560" rx="48" fill="url(#case)"/>
+    <rect x="160" y="182" width="880" height="304" rx="30" fill="#74425F"/>
+    <path d="M160 333h880M381 182v304M602 182v304M823 182v304" stroke="#FFF7EE" stroke-width="13"/>
+    <g><circle cx="270" cy="270" r="68" fill="#E17BA7"/><circle cx="491" cy="276" r="68" fill="#7AC4B1"/><circle cx="712" cy="270" r="68" fill="#F0BE55"/><circle cx="933" cy="277" r="68" fill="#BA79B0"/></g>
+    <ellipse cx="600" cy="582" rx="325" ry="58" fill="#D9A74B"/>
+    <path d="M340 528h128l-19 102h-90Z" fill="#FFF9F1"/>
+    <circle cx="404" cy="524" r="59" fill="#E67AA5"/>
+    <path d="M727 528h128l-19 102h-90Z" fill="#FFF9F1"/>
+    <circle cx="791" cy="524" r="59" fill="#75C4B1"/>
+  </g>
+  <rect x="826" y="648" width="282" height="72" rx="36" fill="#FFF4E8"/>
+  <text x="967" y="694" fill="#7B3D63" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+  <text x="1098" y="765" fill="#F6E7EC" font-family="Arial, sans-serif" font-size="18" text-anchor="end" letter-spacing="5">ORIGINAL CONCEPT ART</text>
+</svg>

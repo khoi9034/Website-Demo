@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: barbecue pit feature</title>
+  <desc id="desc">Original placeholder artwork with a grill grate, ember glow, serving-board shapes, and layered smoke.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2A2420"/><stop offset="1" stop-color="#100E0D"/></linearGradient>
+    <radialGradient id="ember"><stop stop-color="#F3B44B"/><stop offset=".45" stop-color="#A83B24"/><stop offset="1" stop-color="#251C18"/></radialGradient>
+    <pattern id="grill" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 0 48 48M48 0 0 48" stroke="#EBD8BA" stroke-opacity=".18" stroke-width="4"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#050403" flood-opacity=".7"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="630" cy="435" r="390" fill="url(#ember)" opacity=".82"/>
+  <rect x="0" y="500" width="1200" height="300" fill="url(#grill)"/>
+  <g filter="url(#shadow)">
+    <rect x="275" y="292" width="650" height="314" rx="56" fill="#7A472A" stroke="#D6A15C" stroke-width="12"/>
+    <path d="M357 418c76-136 312-136 388 0-97 90-290 90-388 0Z" fill="#75251F"/>
+    <circle cx="796" cy="414" r="69" fill="#DA9B39"/>
+    <circle cx="814" cy="510" r="47" fill="#88904C"/>
+  </g>
+  <path d="M208 350c-73-104 106-115 24-270m146 238c-64-91 101-108 31-249m142 210c-55-80 85-95 23-211" fill="none" stroke="#F1DFCA" stroke-linecap="round" stroke-width="18" opacity=".72"/>
+  <rect x="838" y="651" width="273" height="70" rx="35" fill="#F1DEC1"/>
+  <text x="975" y="696" fill="#6D251F" font-family="Georgia, serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE FEATURE</text>
+</svg>

@@ -21,6 +21,7 @@ export function MobileActionBar({
           key={action.id}
           href={action.href}
           aria-label={action.ariaLabel}
+          data-treatment={action.treatment}
           {...actionLinkProps(action)}
         >
           <ActionIcon kind={action.kind} icon={action.icon} />

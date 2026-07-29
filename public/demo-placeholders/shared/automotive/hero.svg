@@ -1,12 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract automotive service concept artwork</title>
-  <desc id="desc">Original sample composition of a vehicle profile, diagnostic lines, and workshop geometry.</desc>
-  <rect width="1200" height="800" fill="#15171A"/>
-  <path d="M185 510h830l-90-210H395L270 390Z" fill="#9CA5AB"/>
-  <path d="M405 300h350l120 210H280Z" fill="#F4F5F5"/>
-  <path d="M485 330h220l75 125H410Z" fill="#1676C5"/>
-  <circle cx="385" cy="535" r="95" fill="#101114" stroke="#F06B25" stroke-width="28"/>
-  <circle cx="835" cy="535" r="95" fill="#101114" stroke="#F06B25" stroke-width="28"/>
-  <path d="M105 165h310m370 0h310M105 225h215m560 0h215" stroke="#C62B2B" stroke-linecap="round" stroke-width="18"/>
-  <text x="1100" y="735" fill="#F4F5F5" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: premium automotive service bay</title>
+  <desc id="desc">Original placeholder artwork with a vehicle profile, diagnostic grid, workshop lighting, and service-focused graphic details.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172B3F"/><stop offset="1" stop-color="#080D13"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7FAFC"/><stop offset=".5" stop-color="#AEBCC7"/><stop offset="1" stop-color="#566775"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#48B7D9"/><stop offset="1" stop-color="#173F57"/></linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0v64" fill="none" stroke="#7BD1E7" stroke-opacity=".12" stroke-width="2"/></pattern>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#020305" flood-opacity=".75"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <path d="M0 624 1200 418v382H0Z" fill="#0C151D"/>
+  <path d="M60 180h290M60 230h188M840 160h300M922 210h218" stroke="#E55A2C" stroke-linecap="round" stroke-width="13"/>
+  <g filter="url(#shadow)">
+    <path d="M144 536h884l-72-189-149-88H438l-169 114-93 30Z" fill="url(#metal)"/>
+    <path d="m428 287-120 104h568l-101-104Z" fill="url(#glass)"/>
+    <path d="M177 403h850l31 83H135Z" fill="#EAF0F3"/>
+    <circle cx="343" cy="534" r="104" fill="#080C10" stroke="#E55A2C" stroke-width="25"/>
+    <circle cx="343" cy="534" r="46" fill="#94A7B4"/>
+    <circle cx="840" cy="534" r="104" fill="#080C10" stroke="#E55A2C" stroke-width="25"/>
+    <circle cx="840" cy="534" r="46" fill="#94A7B4"/>
+    <path d="M514 287h12v104h-12m146-104h12v104h-12" fill="#EAF0F3"/>
+    <path d="M938 418h91" stroke="#F7C64C" stroke-linecap="round" stroke-width="18"/>
+  </g>
+  <path d="m105 655 215-40 106 52 268-44 286 52" fill="none" stroke="#50C1DA" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" opacity=".7"/>
+  <rect x="842" y="642" width="267" height="72" rx="36" fill="#F0F5F7"/>
+  <text x="976" y="688" fill="#17334A" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE ART</text>
+  <text x="1098" y="758" fill="#DCEAF0" font-family="Arial, sans-serif" font-size="20" text-anchor="end" letter-spacing="5">SERVICE-BAY STUDY</text>
 </svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: Chinese food category feature</title>
+  <desc id="desc">Original placeholder artwork with a divided serving tray, bowl forms, folded paper, and red-and-gold editorial framing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8E6"/><stop offset="1" stop-color="#DFBD7A"/></linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B9232A"/><stop offset="1" stop-color="#6F0E14"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#34100E" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1080" cy="90" r="300" fill="#A81F27"/>
+  <path d="M0 800V484l380 316Z" fill="#D5A338"/>
+  <g filter="url(#shadow)" transform="rotate(-4 590 400)">
+    <rect x="176" y="123" width="802" height="548" rx="58" fill="url(#tray)"/>
+    <rect x="232" y="180" width="348" height="208" rx="36" fill="#FFF7E4"/>
+    <rect x="614" y="180" width="308" height="208" rx="36" fill="#E5B74D"/>
+    <rect x="232" y="424" width="690" height="190" rx="36" fill="#FFF7E4"/>
+    <g fill="#3E7C4B"><circle cx="330" cy="276" r="42"/><circle cx="472" cy="289" r="58"/><path d="m706 313 70-110 41 120Z"/></g>
+    <g fill="#C33A2E"><circle cx="315" cy="501" r="34"/><circle cx="430" cy="531" r="45"/><circle cx="556" cy="496" r="37"/></g>
+    <path d="M668 518h171M668 555h122" stroke="#8A151C" stroke-linecap="round" stroke-width="17"/>
+  </g>
+  <rect x="861" y="650" width="250" height="70" rx="35" fill="#251313"/>
+  <text x="986" y="695" fill="#FFF2D8" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE FEATURE</text>
+</svg>

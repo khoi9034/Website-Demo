@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: beauty product browsing feature</title>
+  <desc id="desc">Original placeholder artwork with category pedestals, product-inspired vessels, a shopping basket, and polished retail framing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2A2129"/><stop offset="1" stop-color="#100D10"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E876A2"/><stop offset="1" stop-color="#9E2A5C"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D582"/><stop offset="1" stop-color="#A97A2D"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="25" stdDeviation="20" flood-color="#050405" flood-opacity=".64"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1020" cy="92" r="300" fill="#B33972" opacity=".32"/>
+  <path d="M0 800V448L420 800Z" fill="#2A745F" opacity=".72"/>
+  <g filter="url(#shadow)">
+    <ellipse cx="580" cy="638" rx="414" ry="72" fill="url(#gold)"/>
+    <ellipse cx="580" cy="610" rx="392" ry="61" fill="#F9F2EC"/>
+    <rect x="248" y="285" width="154" height="324" rx="31" fill="url(#pink)"/>
+    <rect x="286" y="208" width="78" height="88" rx="19" fill="url(#gold)"/>
+    <rect x="456" y="364" width="136" height="245" rx="29" fill="#2E765F"/>
+    <circle cx="716" cy="453" r="154" fill="#F6EFEB"/>
+    <circle cx="716" cy="453" r="111" fill="#B53770"/>
+    <path d="M885 390h202l-34 219H922Z" fill="#D3A441"/>
+    <path d="M913 390c10-105 133-105 143 0" fill="none" stroke="#F8EEE9" stroke-linecap="round" stroke-width="16"/>
+    <path d="M930 482h108M942 533h84" stroke="#2B2129" stroke-linecap="round" stroke-width="14"/>
+  </g>
+  <rect x="824" y="670" width="286" height="70" rx="35" fill="#FFF5F0"/>
+  <text x="967" y="715" fill="#862951" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE FEATURE</text>
+</svg>

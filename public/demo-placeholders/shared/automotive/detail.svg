@@ -1,11 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract automotive project concept artwork</title>
-  <desc id="desc">Original sample composition of a wheel, powder-like dots, and technical grid lines.</desc>
-  <rect width="1200" height="800" fill="#F2F4F5"/>
-  <g stroke="#A7B0B8" stroke-width="3"><path d="M0 160h1200M0 320h1200M0 480h1200M0 640h1200"/><path d="M200 0v800M400 0v800M600 0v800M800 0v800M1000 0v800"/></g>
-  <circle cx="430" cy="400" r="260" fill="#172C4B"/>
-  <circle cx="430" cy="400" r="155" fill="#F2F4F5"/>
-  <circle cx="430" cy="400" r="62" fill="#C53131"/>
-  <g fill="#F06B25"><circle cx="790" cy="250" r="44"/><circle cx="930" cy="355" r="68"/><circle cx="775" cy="510" r="80"/><circle cx="1015" cy="585" r="36"/></g>
-  <text x="1100" y="735" fill="#15171A" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: automotive wheel and finish detail</title>
+  <desc id="desc">Original placeholder artwork with a technical wheel study, finish samples, measurement lines, and powder-like particles.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7FAFC"/><stop offset="1" stop-color="#D8E0E5"/></linearGradient>
+    <radialGradient id="rim"><stop stop-color="#DCE6EB"/><stop offset=".55" stop-color="#607684"/><stop offset="1" stop-color="#172936"/></radialGradient>
+    <pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0v70" fill="none" stroke="#2D566F" stroke-opacity=".18" stroke-width="2"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="25" stdDeviation="21" flood-color="#10212D" flood-opacity=".32"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#paper)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <path d="M0 0h338v800H0Z" fill="#142635"/>
+  <g filter="url(#shadow)">
+    <circle cx="560" cy="394" r="278" fill="#101921"/>
+    <circle cx="560" cy="394" r="218" fill="url(#rim)" stroke="#E95D2E" stroke-width="16"/>
+    <circle cx="560" cy="394" r="78" fill="#172A38" stroke="#E7EEF1" stroke-width="13"/>
+    <g fill="#172A38">
+      <path d="m548 170 42 0 22 162-52 62-51-62Z"/>
+      <path d="m370 269 21-36 151 62 18 79-79 18Z"/>
+      <path d="m364 476-21-36 130-101 87 35-8 86Z"/>
+      <path d="m526 611 42 0 44-158-52-59-51 62Z"/>
+      <path d="m730 472 21-36-131-99-60 57 30 81Z"/>
+    </g>
+    <g fill="#E7EEF1"><circle cx="560" cy="355" r="10"/><circle cx="524" cy="385" r="10"/><circle cx="538" cy="430" r="10"/><circle cx="582" cy="430" r="10"/><circle cx="596" cy="385" r="10"/></g>
+  </g>
+  <g>
+    <rect x="894" y="170" width="214" height="88" rx="24" fill="#E75A2B"/>
+    <rect x="894" y="292" width="214" height="88" rx="24" fill="#2685A4"/>
+    <rect x="894" y="414" width="214" height="88" rx="24" fill="#28343D"/>
+    <path d="M866 214h-82m82 122h-82m82 122h-82" stroke="#2A4B60" stroke-width="8"/>
+  </g>
+  <g fill="#E75A2B" opacity=".72"><circle cx="963" cy="571" r="18"/><circle cx="1035" cy="598" r="11"/><circle cx="1081" cy="558" r="21"/><circle cx="920" cy="624" r="9"/></g>
+  <rect x="842" y="650" width="267" height="72" rx="36" fill="#142635"/>
+  <text x="976" y="696" fill="#EEF5F7" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+  <text x="1098" y="764" fill="#203D50" font-family="Arial, sans-serif" font-size="19" text-anchor="end" letter-spacing="5">ORIGINAL CONCEPT ART</text>
 </svg>

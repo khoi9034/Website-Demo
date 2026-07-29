@@ -1,10 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract takeout detail concept artwork</title>
-  <desc id="desc">Original sample composition of a folded carton, circular seal, and rice-like dots.</desc>
-  <rect width="1200" height="800" fill="#FFF3DB"/>
-  <path d="M345 215h510l-65 430H410Z" fill="#A51F24"/>
-  <path d="m345 215 140-95h230l140 95M465 120l50 95m220-95-50 95" fill="none" stroke="#171717" stroke-linejoin="round" stroke-width="20"/>
-  <circle cx="600" cy="405" r="105" fill="#D8A62B"/>
-  <g fill="#171717"><circle cx="550" cy="370" r="12"/><circle cx="620" cy="355" r="12"/><circle cx="660" cy="415" r="12"/><circle cx="575" cy="445" r="12"/></g>
-  <text x="1060" y="730" fill="#171717" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: elevated takeout composition</title>
+  <desc id="desc">Original placeholder artwork with a folded carton, graphic seal, chopsticks, and ingredient-inspired shapes.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8E9"/><stop offset="1" stop-color="#E8D3AA"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C12B31"/><stop offset="1" stop-color="#751016"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#251006" flood-opacity=".32"/></filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3" fill="#9C1B22" fill-opacity=".22"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#paper)"/>
+  <path d="M0 0h370L0 560Zm1200 800H820l380-500Z" fill="#9E1C24"/>
+  <rect x="0" y="0" width="1200" height="800" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <path d="M386 200h470l-62 438H438Z" fill="url(#red)"/>
+    <path d="m386 200 130-92h210l130 92-89 62H475Z" fill="#FFF8E9"/>
+    <path d="m516 108 43 92m167-92-43 92" fill="none" stroke="#271514" stroke-width="14"/>
+    <circle cx="620" cy="424" r="112" fill="#E0AE3D"/>
+    <circle cx="620" cy="424" r="83" fill="none" stroke="#FFF8E9" stroke-width="8"/>
+    <path d="M564 430c37-70 75-70 112 0M620 365v118" fill="none" stroke="#761117" stroke-linecap="round" stroke-width="15"/>
+  </g>
+  <g stroke="#231615" stroke-linecap="round" stroke-width="17"><path d="m177 614 264-354"/><path d="m218 642 264-354"/></g>
+  <g fill="#3D7548"><circle cx="919" cy="230" r="46"/><circle cx="1018" cy="301" r="28"/><path d="m900 320 92 74-124 14Z"/></g>
+  <rect x="848" y="604" width="254" height="72" rx="36" fill="#241414"/>
+  <text x="975" y="650" fill="#FFF4DE" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+  <text x="1092" y="744" fill="#291818" font-family="Arial, sans-serif" font-size="20" text-anchor="end" letter-spacing="5">ORIGINAL CONCEPT ART</text>
 </svg>

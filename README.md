@@ -48,7 +48,7 @@ src/presets/industries.ts        business-type defaults and section recommendati
 src/presets/layouts.ts           shared composition presets
 src/lib/themes.ts                CSS-variable design tokens
 public/businesses/[slug]/        media isolated to one business
-public/demo-placeholders/shared/ nine shared, repository-original sample-media packs
+public/demo-placeholders/shared/ 11 shared, repository-original sample-media packs
 scripts/                         safe create, list, validate, remove, and registry tools
 ```
 

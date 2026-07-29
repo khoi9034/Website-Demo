@@ -20,6 +20,7 @@ import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import {
   BusinessFooter,
   Hero,
+  QuickActions,
 } from "@/components/sections/shared-sections";
 
 function toPublicAction(
@@ -40,6 +41,42 @@ function toPublicAction(
   };
 }
 
+export function getBusinessMobileActions(business: BusinessConfig) {
+  const preset = getIndustryPreset(business.industryPreset);
+  const preferred = getVisibleActions(business, "mobile", [
+    ...new Set(
+      [business.hero.primaryAction, ...preset.mobileActions].filter(
+        (id): id is string => Boolean(id),
+      ),
+    ),
+  ]);
+  const remaining = getVisibleActions(business, "mobile").filter(
+    (action) =>
+      !preferred.some((preferredAction) => preferredAction.id === action.id),
+  );
+  return [
+    ...preferred,
+    ...remaining.filter((action) => action.kind === "directions"),
+    ...remaining.filter(
+      (action) =>
+        action.kind !== "directions" &&
+        ["#menu", "#services", "#products", "#projects"].includes(
+          action.href,
+        ),
+    ),
+    ...remaining.filter(
+      (action) =>
+        action.kind !== "directions" &&
+        !["#menu", "#services", "#products", "#projects"].includes(
+          action.href,
+        ),
+    ),
+  ]
+    .map(toPublicAction)
+    .filter((action): action is PublicAction => Boolean(action))
+    .slice(0, 3);
+}
+
 export function BusinessSite({ business }: { business: BusinessConfig }) {
   const preset = getIndustryPreset(business.industryPreset);
   const presetNavigation = preset.navigation as Partial<
@@ -51,22 +88,7 @@ export function BusinessSite({ business }: { business: BusinessConfig }) {
   const actions = Object.keys(business.actions)
     .map((id) => resolvePublicAction(id))
     .filter((action): action is PublicAction => Boolean(action));
-  const preferredMobile = getVisibleActions(business, "mobile", [
-    ...new Set(
-      [business.hero.primaryAction, ...preset.mobileActions].filter(
-        (id): id is string => Boolean(id),
-      ),
-    ),
-  ]);
-  const mobileActions = [
-    ...preferredMobile,
-    ...getVisibleActions(business, "mobile").filter(
-      (action) =>
-        !preferredMobile.some((preferred) => preferred.id === action.id),
-    ),
-  ]
-    .map(toPublicAction)
-    .filter((action): action is PublicAction => Boolean(action));
+  const mobileActions = getBusinessMobileActions(business);
   const navigation = sectionIds
     .filter(
       (section) =>
@@ -100,6 +122,7 @@ export function BusinessSite({ business }: { business: BusinessConfig }) {
       data-layout={business.layoutPreset}
       data-theme={business.theme}
       data-preset={business.industryPreset}
+      data-business-type={business.businessType}
       data-prospect={business.fictional ? undefined : "true"}
       data-accent-treatment={business.brand.accentTreatment}
       data-typography-preset={business.brand.typographyPreset}
@@ -130,6 +153,11 @@ export function BusinessSite({ business }: { business: BusinessConfig }) {
       />
       <main>
         <Hero business={business} resolveAction={resolvePublicAction} />
+        <QuickActions
+          business={business}
+          actions={actions}
+          sectionIds={sectionIds}
+        />
         {sectionIds.length === 0 && (
           <section
             className="restaurant-section restaurant-section--surface"

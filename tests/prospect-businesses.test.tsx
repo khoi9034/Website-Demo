@@ -4,7 +4,10 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BusinessSite } from "../src/components/business/business-site";
+import {
+  BusinessSite,
+  getBusinessMobileActions,
+} from "../src/components/business/business-site";
 import { resolveAction } from "../src/lib/actions";
 import {
   businessSchema,
@@ -206,12 +209,21 @@ test("palette button contrast uses the foreground evaluated by the theme", () =>
     text: "#000000",
   });
   assert.equal(style["--site-accent-contrast"], "#000000");
+  assert.equal(
+    style["--site-paper"],
+    "color-mix(in srgb, #ffffff 95%, #000000)",
+  );
+  assert.equal(
+    style["--site-border"],
+    "color-mix(in srgb, #000000 16%, transparent)",
+  );
+  assert.notEqual(style["--site-paper"], style["--site-surface"]);
 });
 
 test("all prospect imagery is local, labelled sample media, and resolves", async () => {
   for (const business of prospects) {
     const images = collectImages(business);
-    assert.ok(images.length >= 2);
+    assert.ok(images.length >= 3);
     for (const image of images) {
       assert.match(image, /^\/(?:businesses|demo-placeholders)\//);
       await readFile(path.join(process.cwd(), "public", image.slice(1)));
@@ -236,7 +248,7 @@ test("shared artwork is unique at rest and prospect asset folders contain no cop
     "shared",
   );
   const sharedFiles = await filesBelow(sharedRoot);
-  assert.equal(sharedFiles.length, 18);
+  assert.equal(sharedFiles.length, 33);
   const hashes = await Promise.all(
     sharedFiles.map(async (file) =>
       createHash("sha256").update(await readFile(file)).digest("hex"),
@@ -249,6 +261,46 @@ test("shared artwork is unique at rest and prospect asset folders contain no cop
       path.join(process.cwd(), "public", "businesses", slug),
     );
     assert.deepEqual(files, [".gitkeep"]);
+  }
+});
+
+test("only Nine80 promotes a verified external booking action and food stays honest", () => {
+  const nine80 = prospects.find(
+    ({ slug }) => slug === "nine80-hair-studio",
+  )!;
+  const booking = resolveAction(nine80, nine80.hero.primaryAction);
+  assert.equal(booking?.kind, "book");
+  assert.equal(booking?.label, "Book Appointment");
+  assert.equal(
+    booking?.href,
+    "https://booksy.com/en-us/620877_nine80-hair-studio_barber-shop_26503_concord",
+  );
+  assert.equal(nine80.common.finalCta?.primaryAction, booking?.id);
+  assert.deepEqual(
+    getBusinessMobileActions(nine80).map(({ label }) => label),
+    ["Book Appointment", "Call", "Directions"],
+  );
+  const laPalma = prospects.find(
+    ({ slug }) => slug === "la-palma-supermarket",
+  )!;
+  assert.deepEqual(
+    getBusinessMobileActions(laPalma).map(({ label }) => label),
+    ["Visit the Store", "Call for availability", "Browse Categories"],
+  );
+
+  for (const business of prospects.filter(
+    ({ businessType }) =>
+      businessType === "restaurant" ||
+      businessType === "bakery" ||
+      businessType === "cafe" ||
+      businessType === "food-truck",
+  )) {
+    assert.equal(
+      Object.values(business.actions).some(
+        (action) => action.kind === "order",
+      ),
+      false,
+    );
   }
 });
 
@@ -304,6 +356,7 @@ test("rendered prospect pages disclose the concept without secrets or negative s
       new RegExp(renderedName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     );
     assert.match(html, /Concept Demo:/);
+    assert.match(html, /Customer quick actions/);
     assert.match(html, /Unofficial website concept prepared for discussion/);
     assert.doesNotMatch(html, /this business has no website|no website/i);
     assert.doesNotMatch(html, /VERCEL_TOKEN|prj_[A-Za-z0-9]+|\.vercel\/project\.json/i);

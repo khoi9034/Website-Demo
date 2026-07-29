@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract bakery detail concept artwork</title>
-  <desc id="desc">Original sample composition of layered trays and round dessert-inspired forms.</desc>
-  <rect width="1200" height="800" fill="#4A3028"/>
-  <rect x="135" y="565" width="930" height="45" rx="22" fill="#C89B45"/>
-  <path d="M210 565V335h250v230M500 565V245h300v320M840 565V385h150v180" fill="#FFF1DA"/>
-  <circle cx="335" cy="335" r="125" fill="#D95B79"/>
-  <circle cx="650" cy="245" r="150" fill="#9B3D5B"/>
-  <circle cx="915" cy="385" r="75" fill="#77B7D5"/>
-  <text x="1090" y="725" fill="#FFF1DA" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: pastry counter close-up</title>
+  <desc id="desc">Original placeholder artwork with layered pastry-inspired curves, a ceramic plate, and softly framed dessert forms.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4B2939"/><stop offset="1" stop-color="#22151E"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4D58B"/><stop offset="1" stop-color="#B6782F"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8EC"/><stop offset="1" stop-color="#E7D0AE"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#10080D" flood-opacity=".52"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="116" cy="86" r="270" fill="#A24768" opacity=".32"/>
+  <circle cx="1124" cy="716" r="310" fill="#C3903D" opacity=".22"/>
+  <g filter="url(#shadow)" transform="rotate(-4 537 420)">
+    <rect x="95" y="150" width="882" height="526" rx="40" fill="url(#cream)"/>
+    <ellipse cx="518" cy="503" rx="286" ry="118" fill="#D2A34C"/>
+    <ellipse cx="518" cy="477" rx="264" ry="105" fill="#FFF9EE"/>
+    <path d="M283 474c0-120 98-218 218-218 102 0 188 70 211 165-69-59-175-67-253-15-59 40-92 100-102 171-47-21-74-55-74-103Z" fill="url(#gold)"/>
+    <path d="M351 467c20-71 82-123 155-132M397 515c32-71 91-118 174-137M468 550c36-58 87-91 153-101" fill="none" stroke="#8A4B30" stroke-linecap="round" stroke-width="15"/>
+    <g fill="#A34265"><circle cx="765" cy="354" r="55"/><circle cx="830" cy="446" r="43"/><circle cx="750" cy="532" r="38"/></g>
+  </g>
+  <path d="M960 160v360m68-360v360" stroke="#D5B265" stroke-linecap="round" stroke-width="10"/>
+  <rect x="843" y="616" width="267" height="74" rx="37" fill="#FFF4DF"/>
+  <text x="977" y="663" fill="#6E2D4B" font-family="Georgia, serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+  <text x="1095" y="748" fill="#F7E6CA" font-family="Georgia, serif" font-size="19" text-anchor="end" letter-spacing="5">ORIGINAL CONCEPT ART</text>
 </svg>

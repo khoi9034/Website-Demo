@@ -1,10 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract barbecue concept artwork</title>
-  <desc id="desc">Original sample composition of warm brick blocks, smoke lines, and a round serving plate.</desc>
-  <rect width="1200" height="800" fill="#24211E"/>
-  <g fill="#7B2424"><rect x="0" y="520" width="270" height="120"/><rect x="300" y="520" width="270" height="120"/><rect x="600" y="520" width="270" height="120"/><rect x="900" y="520" width="300" height="120"/><rect x="150" y="660" width="270" height="140"/><rect x="450" y="660" width="270" height="140"/><rect x="750" y="660" width="270" height="140"/></g>
-  <circle cx="860" cy="300" r="205" fill="#F1E2CC"/>
-  <circle cx="860" cy="300" r="130" fill="#6B4328"/>
-  <path d="M195 455c-120-130 150-135 25-300M390 455c-120-130 150-135 25-300M585 455c-120-130 150-135 25-300" fill="none" stroke="#F1E2CC" stroke-linecap="round" stroke-width="26"/>
-  <text x="1120" y="100" fill="#F1E2CC" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: heritage smokehouse serving scene</title>
+  <desc id="desc">Original placeholder artwork with a serving board, warm firelight, smoke ribbons, and understated brick texture.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2B2521"/><stop offset="1" stop-color="#100F0E"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#F2B347" stop-opacity=".9"/><stop offset=".5" stop-color="#A93C22" stop-opacity=".55"/><stop offset="1" stop-color="#1B1714" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9B6136"/><stop offset="1" stop-color="#4E2B1B"/></linearGradient>
+    <pattern id="brick" width="180" height="90" patternUnits="userSpaceOnUse"><path d="M0 2h180M0 88h180M90 2v43M45 45v43" stroke="#E3C49A" stroke-opacity=".11" stroke-width="3"/></pattern>
+    <filter id="shadow" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="28" stdDeviation="22" flood-color="#050505" flood-opacity=".65"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#brick)"/>
+  <circle cx="850" cy="310" r="420" fill="url(#glow)"/>
+  <g fill="none" stroke="#F1DFCA" stroke-linecap="round" opacity=".75">
+    <path d="M150 468c-102-118 135-157 28-316" stroke-width="22"/>
+    <path d="M282 465c-90-130 154-142 55-337" stroke-width="13"/>
+    <path d="M410 470c-108-115 115-156 12-298" stroke-width="19"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(-3 746 478)">
+    <rect x="356" y="267" width="742" height="405" rx="52" fill="url(#wood)"/>
+    <path d="M442 356c150-74 348-72 514 4l-54 204c-146 64-296 64-444 1Z" fill="#E8D4B7"/>
+    <path d="M518 455c68-117 269-117 337 0-82 69-251 69-337 0Z" fill="#7A2820"/>
+    <g fill="#C07C2D"><circle cx="526" cy="562" r="47"/><circle cx="862" cy="559" r="43"/></g>
+    <path d="M1028 438h70" stroke="#E8D4B7" stroke-width="22" stroke-linecap="round"/>
+    <g stroke="#BC7C48" stroke-width="5" opacity=".48"><path d="M407 318h632"/><path d="M393 625h652"/></g>
+  </g>
+  <rect x="825" y="112" width="268" height="76" rx="38" fill="#F1DFCA"/>
+  <text x="959" y="160" fill="#70261F" font-family="Georgia, serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE ART</text>
+  <text x="1092" y="746" fill="#F1DFCA" font-family="Arial, sans-serif" font-size="20" text-anchor="end" letter-spacing="5">SMOKEHOUSE STUDY · 01</text>
 </svg>

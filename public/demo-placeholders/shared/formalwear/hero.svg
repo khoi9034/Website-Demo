@@ -1,10 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract formalwear concept artwork</title>
-  <desc id="desc">Original sample composition of elegant garment-like silhouettes, arches, and fine gold lines.</desc>
-  <rect width="1200" height="800" fill="#34202F"/>
-  <path d="M0 800V360C0 160 160 0 360 0h160v800Z" fill="#4D2748"/>
-  <path d="M715 675 850 235l135 440Z" fill="#A52C69"/>
-  <path d="M850 235v-90m-90 55c28-55 152-55 180 0" fill="none" stroke="#D8BC83" stroke-linecap="round" stroke-width="18"/>
-  <path d="M140 650h420M140 595h330M140 540h245" stroke="#D8BC83" stroke-linecap="round" stroke-width="12"/>
-  <text x="1100" y="735" fill="#FFF8ED" font-family="Georgia, serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: elegant formalwear atelier</title>
+  <desc id="desc">Original placeholder artwork with a sculptural gown silhouette, fitting-room arch, fabric folds, and champagne-gold accents.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4C2546"/><stop offset="1" stop-color="#1D111D"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E1AAC4"/><stop offset=".48" stop-color="#A83D72"/><stop offset="1" stop-color="#632447"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F1DDA9"/><stop offset="1" stop-color="#B88A3F"/></linearGradient>
+    <pattern id="lines" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 64 64 0" stroke="#F4DFAB" stroke-opacity=".08" stroke-width="2"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#100711" flood-opacity=".56"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#lines)"/>
+  <path d="M90 800V350C90 158 246 2 438 2h132v798Z" fill="#FBF4E8" opacity=".96"/>
+  <path d="M120 800V360c0-151 122-273 273-273h101v713Z" fill="#D7B77B" opacity=".18"/>
+  <g filter="url(#shadow)">
+    <path d="M778 186c-67 58-92 135-74 229L574 710h478L903 415c18-94-7-171-74-229Z" fill="url(#fabric)"/>
+    <path d="M740 268c55 36 111 36 167 0M688 505c103 57 207 57 310 0M630 635c143 68 286 68 429 0" fill="none" stroke="#F1D6DF" stroke-opacity=".48" stroke-width="12"/>
+    <path d="M804 185v-85m-84 59c27-67 141-67 168 0" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="17"/>
+  </g>
+  <g fill="#6D2B55"><rect x="172" y="220" width="236" height="11" rx="5"/><rect x="172" y="272" width="176" height="11" rx="5"/><rect x="172" y="324" width="205" height="11" rx="5"/></g>
+  <rect x="157" y="607" width="258" height="74" rx="37" fill="#522747"/>
+  <text x="286" y="654" fill="#FFF5E8" font-family="Georgia, serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE ART</text>
+  <text x="1092" y="755" fill="#F8E5BD" font-family="Georgia, serif" font-size="20" text-anchor="end" letter-spacing="5">ATELIER STUDY · 01</text>
 </svg>

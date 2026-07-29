@@ -1,10 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract fitting-room detail concept artwork</title>
-  <desc id="desc">Original sample composition of mirrors, fabric-like folds, and champagne accents.</desc>
-  <rect width="1200" height="800" fill="#FFF8ED"/>
-  <rect x="145" y="95" width="380" height="610" rx="190" fill="#4D2748"/>
-  <rect x="675" y="95" width="380" height="610" rx="190" fill="#A52C69"/>
-  <path d="M335 210 245 590h180Zm530 0-90 380h180Z" fill="#D8BC83"/>
-  <path d="M600 90v620" stroke="#34202F" stroke-width="10"/>
-  <text x="1100" y="750" fill="#34202F" font-family="Georgia, serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: fitting-room fabric and mirror detail</title>
+  <desc id="desc">Original placeholder artwork with arched mirrors, layered fabric swatches, a garment rail, and refined gold linework.</desc>
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EF"/><stop offset="1" stop-color="#E7D4B3"/></linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EEE2E8"/><stop offset="1" stop-color="#A67793"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="23" stdDeviation="18" flood-color="#351629" flood-opacity=".3"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cream)"/>
+  <path d="M0 0h290v800H0Z" fill="#4A2544"/>
+  <g filter="url(#shadow)">
+    <path d="M350 681V289c0-121 98-219 219-219s219 98 219 219v392Z" fill="#4F2949"/>
+    <path d="M386 645V298c0-101 82-183 183-183s183 82 183 183v347Z" fill="url(#mirror)"/>
+    <path d="M805 681V376c0-95 77-172 172-172s172 77 172 172v305Z" fill="#9F3B6F"/>
+    <path d="M839 646V383c0-76 62-138 138-138s138 62 138 138v263Z" fill="#F7EDE5"/>
+  </g>
+  <path d="M105 155h172M191 155v458" stroke="#D8B66E" stroke-linecap="round" stroke-width="16"/>
+  <g filter="url(#shadow)">
+    <path d="m98 230 93-42 83 42-35 298h-106Z" fill="#B34578"/>
+    <path d="m100 545 91-38 92 38-24 124H122Z" fill="#D9B66C"/>
+  </g>
+  <path d="M466 259c54 49 127 49 205 0M432 514c92 60 183 60 274 0" fill="none" stroke="#FFF8F0" stroke-opacity=".58" stroke-width="10"/>
+  <rect x="848" y="640" width="260" height="72" rx="36" fill="#4A2544"/>
+  <text x="978" y="686" fill="#FFF6EA" font-family="Georgia, serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+  <text x="1094" y="758" fill="#4A2544" font-family="Georgia, serif" font-size="19" text-anchor="end" letter-spacing="5">ORIGINAL PLACEHOLDER</text>
 </svg>

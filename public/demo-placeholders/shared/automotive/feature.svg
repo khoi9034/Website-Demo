@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: automotive diagnostics feature</title>
+  <desc id="desc">Original placeholder artwork with diagnostic panels, a vehicle outline, service indicators, and technical grid detail.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172D40"/><stop offset="1" stop-color="#080D12"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#70C9DF" stroke-opacity=".12" stroke-width="2"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#020407" flood-opacity=".68"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <g filter="url(#shadow)">
+    <rect x="92" y="100" width="1016" height="590" rx="42" fill="#EAF1F4"/>
+    <rect x="132" y="140" width="306" height="510" rx="26" fill="#132A3B"/>
+    <path d="M178 477h211l-22-71-46-35H238l-42 35Z" fill="none" stroke="#72CDE2" stroke-linejoin="round" stroke-width="11"/>
+    <circle cx="240" cy="487" r="27" fill="#EB5D2E"/><circle cx="338" cy="487" r="27" fill="#EB5D2E"/>
+    <path d="M176 214h218M176 262h154M176 310h190" stroke="#E7F0F3" stroke-linecap="round" stroke-width="12"/>
+    <rect x="482" y="140" width="586" height="215" rx="26" fill="#D8E4E9"/>
+    <path d="m526 300 88-79 70 45 104-98 92 71 139-62" fill="none" stroke="#267E9D" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/>
+    <g fill="#EB5D2E"><circle cx="614" cy="221" r="14"/><circle cx="788" cy="168" r="14"/><circle cx="1019" cy="177" r="14"/></g>
+    <rect x="482" y="393" width="268" height="257" rx="26" fill="#19354A"/>
+    <rect x="790" y="393" width="278" height="257" rx="26" fill="#F5C44C"/>
+    <circle cx="616" cy="521" r="73" fill="none" stroke="#6DC6DC" stroke-width="22" stroke-dasharray="250 90"/>
+    <path d="M842 464h172M842 515h132M842 566h158" stroke="#172D40" stroke-linecap="round" stroke-width="13"/>
+  </g>
+  <rect x="826" y="706" width="283" height="68" rx="34" fill="#F0F5F7"/>
+  <text x="968" y="750" fill="#17364A" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE FEATURE</text>
+</svg>

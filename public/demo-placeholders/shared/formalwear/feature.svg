@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: formalwear fitting feature</title>
+  <desc id="desc">Original placeholder artwork with a garment rail, elegant dress forms, fabric swatches, and fitting-focused presentation.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF9EF"/><stop offset="1" stop-color="#E6D1AF"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D47CA5"/><stop offset="1" stop-color="#6C284F"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#3E1830" flood-opacity=".34"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#paper)"/>
+  <path d="M0 0h330v800H0Z" fill="#42223F"/>
+  <circle cx="1083" cy="102" r="290" fill="#B34379" opacity=".25"/>
+  <path d="M407 153h652M438 153v516m590-516v516" stroke="#B58C45" stroke-linecap="round" stroke-width="16"/>
+  <g filter="url(#shadow)">
+    <path d="m546 253 82-49 82 49-38 315H584Z" fill="url(#dress)"/>
+    <path d="m745 272 75-45 76 45-25 294H770Z" fill="#D2AD67"/>
+    <path d="M628 204v-66m-74 50c24-57 124-57 148 0M820 227v-60m-66 45c22-52 111-52 133 0" fill="none" stroke="#5B2C50" stroke-linecap="round" stroke-width="13"/>
+    <path d="M567 443c42 36 82 36 121 0M762 438c40 33 80 33 120 0" fill="none" stroke="#FFF4EA" stroke-opacity=".52" stroke-width="10"/>
+  </g>
+  <g transform="translate(74 184)">
+    <rect width="190" height="104" rx="24" fill="#A84072"/>
+    <rect y="130" width="190" height="104" rx="24" fill="#D2AE67"/>
+    <rect y="260" width="190" height="104" rx="24" fill="#72415F"/>
+  </g>
+  <rect x="831" y="648" width="280" height="70" rx="35" fill="#472440"/>
+  <text x="971" y="693" fill="#FFF4E6" font-family="Georgia, serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE FEATURE</text>
+</svg>

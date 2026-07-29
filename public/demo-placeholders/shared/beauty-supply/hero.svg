@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: premium beauty-supply storefront display</title>
+  <desc id="desc">Original placeholder artwork with a modern product wall, color-led packaging forms, hair-care curves, and retail lighting.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#241D24"/><stop offset="1" stop-color="#0E0C0F"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#DFD7D3"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E76E9C"/><stop offset="1" stop-color="#A1265A"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3" fill="#F4D98C" fill-opacity=".14"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#070507" flood-opacity=".62"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#dots)"/>
+  <path d="M0 0h400l125 800H0Z" fill="url(#pink)"/>
+  <g fill="none" stroke="#FFF1F5" stroke-linecap="round" opacity=".72"><path d="M70 680C55 336 284 487 252 84" stroke-width="30"/><path d="M190 714c-22-333 207-190 176-596" stroke-width="18"/></g>
+  <g filter="url(#shadow)">
+    <rect x="480" y="86" width="650" height="618" rx="46" fill="url(#paper)"/>
+    <path d="M530 348h550M530 596h550" stroke="#282027" stroke-width="18"/>
+    <rect x="570" y="176" width="118" height="172" rx="26" fill="#B72B38"/>
+    <rect x="718" y="121" width="144" height="227" rx="28" fill="#A72C64"/>
+    <circle cx="968" cy="240" r="108" fill="#2B705D"/>
+    <rect x="558" y="423" width="134" height="173" rx="27" fill="#D8A941"/>
+    <circle cx="811" cy="505" r="91" fill="#252026"/>
+    <rect x="932" y="384" width="111" height="212" rx="25" fill="#BE3E7A"/>
+    <g fill="#E5C36F"><rect x="599" y="127" width="61" height="58" rx="14"/><rect x="759" y="65" width="62" height="67" rx="14"/><rect x="960" y="329" width="55" height="66" rx="14"/></g>
+  </g>
+  <rect x="144" y="168" width="235" height="72" rx="36" fill="#FFF5F0"/>
+  <text x="262" y="214" fill="#8C2855" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE ART</text>
+  <text x="1098" y="758" fill="#F7E8ED" font-family="Arial, sans-serif" font-size="19" text-anchor="end" letter-spacing="5">RETAIL STUDY · 01</text>
+</svg>

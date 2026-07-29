@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: classic counter combo feature</title>
+  <desc id="desc">Original placeholder artwork with a counter tray, sandwich and drink-inspired forms, and a playful vintage color system.</desc>
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8E7"/><stop offset="1" stop-color="#E6C68C"/></linearGradient>
+    <pattern id="checks" width="72" height="72" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#C62F34"/><rect x="36" y="36" width="36" height="36" fill="#C62F34"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="190%"><feDropShadow dx="0" dy="26" stdDeviation="21" flood-color="#121A1F" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="#17303F"/>
+  <rect x="0" y="0" width="1200" height="155" fill="url(#checks)"/>
+  <circle cx="106" cy="686" r="280" fill="#C62F34"/>
+  <g filter="url(#shadow)" transform="rotate(3 624 425)">
+    <rect x="195" y="190" width="830" height="476" rx="52" fill="url(#cream)"/>
+    <rect x="270" y="262" width="452" height="302" rx="48" fill="#19313F"/>
+    <path d="M332 406c8-83 76-148 161-148h7c85 0 153 65 161 148Z" fill="#DEA52D"/>
+    <path d="M328 416h337l-43 62H371Z" fill="#CA3435"/>
+    <path d="M360 489h274c-18 59-65 88-140 88s-121-29-134-88Z" fill="#DEA52D"/>
+    <path d="m797 273 135 0-26 284H823Z" fill="#D23A3B"/>
+    <path d="m818 273 9-68h75l9 68Z" fill="#FFF8E7"/>
+    <path d="m846 204 17-63" stroke="#E6B94F" stroke-linecap="round" stroke-width="12"/>
+  </g>
+  <rect x="842" y="659" width="270" height="70" rx="35" fill="#FFF3D8"/>
+  <text x="977" y="704" fill="#A62127" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE FEATURE</text>
+</svg>

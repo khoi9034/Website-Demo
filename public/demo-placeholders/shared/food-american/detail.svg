@@ -1,11 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract neighborhood dining concept artwork</title>
-  <desc id="desc">Original sample composition of a checked table, plate, and simple place setting.</desc>
-  <rect width="1200" height="800" fill="#151515"/>
-  <g fill="#C82B2B"><rect x="0" y="0" width="200" height="200"/><rect x="400" y="0" width="200" height="200"/><rect x="800" y="0" width="200" height="200"/><rect x="200" y="200" width="200" height="200"/><rect x="600" y="200" width="200" height="200"/><rect x="1000" y="200" width="200" height="200"/></g>
-  <rect y="400" width="1200" height="400" fill="#F3EBDD"/>
-  <circle cx="580" cy="580" r="170" fill="#D9A520"/>
-  <circle cx="580" cy="580" r="105" fill="#F3EBDD" stroke="#151515" stroke-width="18"/>
-  <path d="M860 455v260m-55-260v110h110V455" fill="none" stroke="#151515" stroke-linecap="round" stroke-linejoin="round" stroke-width="22"/>
-  <text x="1120" y="750" fill="#151515" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: neighborhood diner tabletop</title>
+  <desc id="desc">Original placeholder artwork with a graphic tabletop, tray, food-inspired forms, and a vintage check pattern.</desc>
+  <defs>
+    <linearGradient id="table" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9ECD2"/><stop offset="1" stop-color="#DAB77E"/></linearGradient>
+    <pattern id="checks" width="96" height="96" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill="#C42A2E"/><rect x="48" y="48" width="48" height="48" fill="#C42A2E"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#101A20" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="#162B37"/>
+  <path d="M0 0h350v800H0Z" fill="url(#checks)"/>
+  <path d="M310 0h890v800H310Z" fill="url(#table)"/>
+  <g filter="url(#shadow)" transform="rotate(4 691 397)">
+    <rect x="432" y="142" width="532" height="520" rx="64" fill="#F9F3E7"/>
+    <circle cx="698" cy="388" r="185" fill="#172A36"/>
+    <circle cx="698" cy="388" r="148" fill="#F9F3E7"/>
+    <path d="M562 415c6-77 69-138 148-138h28c79 0 142 61 148 138Z" fill="#DBA42D"/>
+    <path d="M567 427h314l-42 54H609Z" fill="#C62D31"/>
+    <g fill="#4E8248"><circle cx="630" cy="404" r="22"/><circle cx="709" cy="390" r="22"/><circle cx="793" cy="407" r="22"/></g>
+  </g>
+  <g fill="#D69E2E" transform="rotate(-12 1010 262)"><rect x="960" y="120" width="28" height="248" rx="14"/><rect x="1007" y="105" width="28" height="263" rx="14"/><rect x="1054" y="127" width="28" height="241" rx="14"/></g>
+  <rect x="824" y="636" width="280" height="72" rx="36" fill="#172A36"/>
+  <text x="964" y="682" fill="#FFF4DF" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+  <text x="1092" y="758" fill="#172A36" font-family="Arial, sans-serif" font-size="19" text-anchor="end" letter-spacing="5">ORIGINAL PLACEHOLDER</text>
 </svg>

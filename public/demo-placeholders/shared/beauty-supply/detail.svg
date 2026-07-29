@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sample concept image: beauty-supply category shelf</title>
+  <desc id="desc">Original placeholder artwork with organized retail shelves, product-category shapes, label blocks, and bold beauty colors.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFDF9"/><stop offset="1" stop-color="#DED6D2"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E36D9B"/><stop offset="1" stop-color="#A42B5D"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="23" stdDeviation="19" flood-color="#321624" flood-opacity=".33"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#paper)"/>
+  <path d="M0 0h1200v136H0Z" fill="#251D24"/>
+  <path d="M0 136h1200v28H0Z" fill="#D1A44A"/>
+  <g filter="url(#shadow)">
+    <rect x="94" y="202" width="1012" height="470" rx="42" fill="#2A2229"/>
+    <path d="M150 414h900M150 610h900" stroke="#D8B05B" stroke-width="18"/>
+    <rect x="166" y="253" width="115" height="161" rx="24" fill="#C63342"/>
+    <rect x="322" y="206" width="141" height="208" rx="26" fill="url(#pink)"/>
+    <circle cx="598" cy="322" r="92" fill="#2E745F"/>
+    <rect x="731" y="240" width="125" height="174" rx="24" fill="#D5A640"/>
+    <rect x="904" y="190" width="112" height="224" rx="24" fill="#AA356B"/>
+    <circle cx="222" cy="513" r="76" fill="#E3C0CF"/>
+    <rect x="350" y="462" width="137" height="148" rx="25" fill="#32745F"/>
+    <circle cx="627" cy="523" r="80" fill="#BD3B75"/>
+    <rect x="749" y="460" width="142" height="150" rx="25" fill="#EEE8E5"/>
+    <circle cx="982" cy="530" r="64" fill="#D8A33B"/>
+    <g fill="#F0D17B"><rect x="190" y="207" width="67" height="55" rx="14"/><rect x="940" y="136" width="52" height="64" rx="13"/></g>
+  </g>
+  <rect x="826" y="682" width="282" height="70" rx="35" fill="#271F26"/>
+  <text x="967" y="727" fill="#FFF5F1" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+</svg>

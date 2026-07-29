@@ -124,6 +124,12 @@ function buildHours(
 function buildProspect(definition: ProspectDefinition): BusinessConfig {
   const heroImage = `/demo-placeholders/shared/${definition.mediaPack}/hero.svg`;
   const detailImage = `/demo-placeholders/shared/${definition.mediaPack}/detail.svg`;
+  const featureImage = `/demo-placeholders/shared/${definition.mediaPack}/feature.svg`;
+  const conceptImages = [heroImage, detailImage, featureImage] as const;
+  const bookingLink =
+    definition.content.kind === "beauty"
+      ? definition.socials?.find(({ platform }) => platform === "Booking")
+      : undefined;
   const contactSection =
     definition.content.kind === "beauty" ? "booking" : "inquiry";
   const actions: Record<string, unknown> = {
@@ -178,6 +184,18 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
       mobile: true,
     };
   }
+  if (bookingLink) {
+    actions.book = {
+      kind: "book",
+      label: "Book Appointment",
+      href: bookingLink.url,
+      icon: "calendar-days",
+      external: "new-tab",
+      treatment: "primary",
+      desktop: true,
+      mobile: true,
+    };
+  }
   if (
     definition.primaryTarget !== "directions" &&
     definition.primaryTarget !== "inquiry"
@@ -187,6 +205,19 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
       label: definition.primaryActionLabel,
       target: definition.primaryTarget,
       treatment: "primary",
+      desktop: true,
+      mobile: true,
+    };
+  }
+  if (
+    definition.content.kind === "retail" &&
+    definition.primaryTarget === "directions"
+  ) {
+    actions.browse = {
+      kind: "section",
+      label: "Browse Categories",
+      target: "products",
+      treatment: "secondary",
       desktop: true,
       mobile: true,
     };
@@ -203,7 +234,9 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
   }
 
   const primaryAction =
-    definition.primaryTarget === "directions"
+    bookingLink
+      ? "book"
+      : definition.primaryTarget === "directions"
       ? "directions"
       : definition.primaryTarget === "inquiry"
         ? "inquire"
@@ -268,6 +301,12 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
         caption: "Shared concept artwork for layout review",
         sample: true,
       },
+      {
+        src: featureImage,
+        alt: `Sample concept image: editorial ${definition.mediaSubject} feature composition`,
+        caption: "Reusable sample artwork for category storytelling",
+        sample: true,
+      },
     ],
     faqs: [
       {
@@ -288,15 +327,24 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
     ],
     finalCta: {
       heading:
-        definition.content.kind === "restaurant"
+        bookingLink
+          ? "Choose a time on the public booking page."
+          : definition.content.kind === "restaurant"
           ? "Confirm today’s details directly."
           : definition.content.kind === "retail"
             ? "Check current availability directly."
             : "Start with a clear request.",
       text:
-        definition.locationNote ||
-        "Use the verified public contact details, or preview the no-send inquiry experience.",
-      primaryAction: "inquire",
+        bookingLink
+          ? "Open the publicly listed booking page, or call the studio to confirm current availability."
+          : definition.locationNote ||
+            "Use the verified public contact details, or preview the no-send inquiry experience.",
+      primaryAction:
+        bookingLink
+          ? "book"
+          : definition.content.kind === "restaurant"
+            ? primaryAction
+            : "inquire",
       secondaryAction: definition.phone ? "call" : undefined,
     },
   };
@@ -371,7 +419,12 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
       submitLabel: "Preview request",
     },
     sections: {
-      order: [...definition.sections],
+      order: definition.sections.flatMap((section): SectionId[] =>
+        (definition.content.kind === "restaurant" && section === "menu") ||
+        (definition.content.kind === "retail" && section === "products")
+          ? ["featured", section]
+          : [section],
+      ),
       navigation: {
         menu: "Menu preview",
         services: "Services",
@@ -395,6 +448,12 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
       },
       headings: {
         menu: "Sample menu presentation",
+        featured:
+          definition.content.kind === "restaurant"
+            ? "A visual taste of the categories"
+            : definition.content.kind === "retail"
+              ? "Representative category highlights"
+              : "A few highlights",
         services: "Representative service categories",
         products: "Sample product presentation",
         projects: "Sample project gallery",
@@ -431,9 +490,15 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
                     "A proposed category for owner-approved menu content.",
                   items: [
                     {
-                      name: `${category} — sample presentation`,
+                      name: category,
                       description:
                         "Representative layout only; dishes, ingredients, prices, and availability require owner approval.",
+                      image: index < 3 ? conceptImages[index] : undefined,
+                      imageAlt:
+                        index < 3
+                          ? `Sample concept image: abstract ${definition.mediaSubject} category composition`
+                          : undefined,
+                      featured: index < 3,
                     },
                   ],
                 }),
@@ -455,15 +520,16 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
               ),
               products: definition.content.categories.map(
                 (category, index) => ({
-                  name: `${category} — sample presentation`,
+                  name: category,
                   categoryId: `sample-${index + 1}`,
                   description:
                     "Representative merchandising space; products, brands, prices, and stock are not claimed.",
-                  image: index === 0 ? detailImage : undefined,
+                  image: index < 3 ? conceptImages[index] : undefined,
                   imageAlt:
-                    index === 0
+                    index < 3
                       ? `Sample concept image: abstract ${definition.mediaSubject} product composition`
                       : undefined,
+                  featured: index < 3,
                   sample: true,
                   available: "unknown",
                 }),
@@ -489,7 +555,7 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
                     "Representative category for owner review and confirmation.",
                   services: [
                     {
-                      name: `${category} inquiry`,
+                      name: category,
                       shortDescription:
                         "Sample presentation only; scope and availability require direct confirmation.",
                       quoteRequired: true,
@@ -523,6 +589,12 @@ function buildProspect(definition: ProspectDefinition): BusinessConfig {
           src: detailImage,
           alt: `Sample concept image: abstract ${definition.mediaSubject} detail composition`,
           caption: "Shared concept artwork for project-layout review",
+          sample: true,
+        },
+        {
+          src: featureImage,
+          alt: `Sample concept image: editorial ${definition.mediaSubject} feature composition`,
+          caption: "Reusable sample artwork for project storytelling",
           sample: true,
         },
       ],
@@ -734,7 +806,7 @@ const definitions = [
     primaryActionLabel: "Explore Sample Flavors",
     primaryTarget: "menu",
     secondaryTarget: "call",
-    mediaPack: "food-bakery",
+    mediaPack: "food-dessert",
     mediaSubject: "ice-cream and dessert",
     palette: {
       primary: "#B74260",
@@ -1536,7 +1608,7 @@ const definitions = [
     primaryActionLabel: "Explore Product Categories",
     primaryTarget: "products",
     secondaryTarget: "call",
-    mediaPack: "hair-beauty",
+    mediaPack: "beauty-supply",
     mediaSubject: "beauty supply",
     palette: {
       primary: "#B91C1C",
@@ -1594,7 +1666,7 @@ const definitions = [
     primaryActionLabel: "Explore Product Categories",
     primaryTarget: "products",
     secondaryTarget: "call",
-    mediaPack: "hair-beauty",
+    mediaPack: "beauty-supply",
     mediaSubject: "beauty retail",
     palette: {
       primary: "#B5232A",

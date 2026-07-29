@@ -10,9 +10,16 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { ActionLink } from "@/components/business/action-link";
+import {
+  ActionIcon,
+  ActionLink,
+} from "@/components/business/action-link";
 import type { BusinessSectionProps } from "@/components/business/section-types";
-import type { ActionResolver } from "@/components/business/public-types";
+import {
+  actionLinkProps,
+  type ActionResolver,
+  type PublicAction,
+} from "@/components/business/public-types";
 import { GalleryViewer } from "@/components/sections/gallery-controls";
 import { DemoImage } from "@/components/ui/demo-image";
 import { TodayHours } from "@/components/ui/today-hours";
@@ -215,6 +222,141 @@ export function Hero({
         )}
       </div>
     </section>
+  );
+}
+
+function quickActionDetail(
+  action: PublicAction,
+  business: BusinessConfig,
+) {
+  if (action.kind === "call")
+    return business.contact.displayPhone || "Call the business";
+  if (action.kind === "directions")
+    return business.contact.address
+      ? `${business.contact.address.city}, ${business.contact.address.state}`
+      : "Open map directions";
+  if (action.kind === "book") return "Public booking page";
+  if (action.href === "#hours") return "Published hours at a glance";
+  if (action.href === "#location")
+    return business.businessType === "food-truck"
+      ? "Confirm today’s stop"
+      : "Address and visit details";
+  if (action.href === "#menu") return "Representative menu preview";
+  if (action.href === "#services") return "Representative service overview";
+  if (action.href === "#products") return "Representative category preview";
+  if (action.href === "#projects") return "Representative project gallery";
+  if (action.href === "#inquiry" || action.href === "#booking")
+    return "Preview the no-send request";
+  return "Helpful next step";
+}
+
+export function QuickActions({
+  business,
+  actions,
+  sectionIds,
+}: {
+  business: BusinessConfig;
+  actions: readonly PublicAction[];
+  sectionIds: readonly SectionId[];
+}) {
+  const catalogSection = (
+    ["menu", "services", "products", "projects"] as const
+  ).find((section) => sectionIds.includes(section));
+  const catalogAction: PublicAction | undefined = catalogSection
+    ? {
+        id: `quick-${catalogSection}`,
+        kind: "section",
+        label:
+          catalogSection === "menu"
+            ? "Browse Menu"
+            : catalogSection === "services"
+              ? "View Services"
+              : catalogSection === "products"
+                ? "Browse Categories"
+                : "View Sample Work",
+        href: `#${catalogSection}`,
+        icon: "arrow-right",
+        treatment: "secondary",
+        desktop: true,
+        mobile: true,
+        external: false,
+      }
+    : undefined;
+  const supplemental: PublicAction | undefined = sectionIds.includes("hours")
+    ? {
+        id: "quick-hours",
+        kind: "section",
+        label: "See Hours",
+        href: "#hours",
+        icon: "calendar-days",
+        treatment: "secondary",
+        desktop: true,
+        mobile: true,
+        external: false,
+      }
+    : sectionIds.includes("location")
+      ? {
+          id: "quick-location",
+          kind: "section",
+          label:
+            business.businessType === "food-truck"
+              ? "Today’s Location"
+              : "Visit Details",
+          href: "#location",
+          icon: "map-pin",
+          treatment: "secondary",
+          desktop: true,
+          mobile: true,
+          external: false,
+        }
+      : undefined;
+  const selected = [
+    actions.find((action) => action.id === business.hero.primaryAction),
+    actions.find((action) => action.kind === "call"),
+    actions.find((action) => action.kind === "directions"),
+    catalogAction,
+    supplemental,
+  ]
+    .filter((action): action is PublicAction => Boolean(action))
+    .filter(
+      (action, index, items) =>
+        items.findIndex((item) => item.href === action.href) === index,
+    )
+    .slice(0, 4);
+  if (!selected.length) return null;
+
+  return (
+    <nav className="quick-actions" aria-label="Customer quick actions">
+      <div className="restaurant-container quick-actions__inner">
+        <div className="quick-actions__intro">
+          <p>Easy actions</p>
+          <strong>Plan the next step in one tap.</strong>
+        </div>
+        <div className="quick-actions__grid">
+          {selected.map((action, index) => (
+            <a
+              className="quick-action"
+              data-primary={index === 0 ? "true" : undefined}
+              href={action.href}
+              aria-label={action.ariaLabel || action.label}
+              key={action.id}
+              {...actionLinkProps(action)}
+            >
+              <span className="quick-action__icon">
+                <ActionIcon kind={action.kind} icon={action.icon} />
+              </span>
+              <span>
+                <strong>{action.label}</strong>
+                <small>{quickActionDetail(action, business)}</small>
+              </span>
+              {action.external && (
+                <span className="sr-only">(opens in a new tab)</span>
+              )}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
   );
 }
 
@@ -646,6 +788,11 @@ export function LocationSection({
               <br />
               {address.city}, {address.state} {address.zip}
             </address>
+          )}
+          {business.contact.displayPhone && (
+            <a className="location-card__phone" href={call?.href}>
+              {business.contact.displayPhone}
+            </a>
           )}
           <div className="restaurant-hero__actions">
             <ActionLink action={directions} />

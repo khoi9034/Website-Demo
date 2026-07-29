@@ -193,7 +193,7 @@ export function FeaturedSection({
         />
         <div className="featured-grid">
           {items.map((item, index) => (
-            <article className="featured-dish business-card" key={`${item.name}-${index}`}>
+            <article className="featured-dish" key={`${item.name}-${index}`}>
               {item.image && (
                 <DemoImage
                   className="featured-dish__image"
@@ -208,9 +208,9 @@ export function FeaturedSection({
                   {item.price && <span>{item.price}</span>}
                 </div>
                 {item.description && <p>{item.description}</p>}
-                {item.labels?.length && (
+                {Boolean(item.labels?.length) && (
                   <div className="business-card__meta">
-                    {item.labels.map((itemLabel) => (
+                    {item.labels?.map((itemLabel) => (
                       <span key={itemLabel}>{itemLabel}</span>
                     ))}
                   </div>

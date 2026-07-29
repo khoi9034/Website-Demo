@@ -170,13 +170,13 @@ export function getThemeStyle(
 ): ThemeStyle {
   const paletteStyle: ThemeStyle | undefined = palette
     ? {
-        "--site-paper": palette.surface,
+        "--site-paper": `color-mix(in srgb, ${palette.surface} 95%, ${palette.text})`,
         "--site-surface": palette.surface,
         "--site-ink": palette.text,
         "--site-accent": palette.primary,
-        "--site-accent-strong": palette.primary,
+        "--site-accent-strong": `color-mix(in srgb, ${palette.primary} 84%, ${palette.text})`,
         "--site-accent-contrast": contrastColor(palette.primary),
-        "--site-border": palette.secondary,
+        "--site-border": `color-mix(in srgb, ${palette.text} 16%, transparent)`,
         "--site-brand-secondary": palette.secondary,
         "--site-brand-accent": palette.accent,
       }

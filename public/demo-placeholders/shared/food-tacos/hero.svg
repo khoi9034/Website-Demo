@@ -1,11 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract taco street-food concept artwork</title>
-  <desc id="desc">Original sample composition of energetic wedges, circles, and mobile street-food stripes.</desc>
-  <rect width="1200" height="800" fill="#FFF0D3"/>
-  <path d="m0 0 450 400L0 800Zm1200 0L750 400l450 400Z" fill="#D85A2B"/>
-  <circle cx="600" cy="400" r="270" fill="#2D6B45"/>
-  <path d="M385 440a220 220 0 0 1 430 0Z" fill="#D9A53B"/>
-  <path d="M420 440h360" stroke="#1F2521" stroke-linecap="round" stroke-width="28"/>
-  <g fill="#C53E31"><circle cx="500" cy="380" r="25"/><circle cx="600" cy="345" r="25"/><circle cx="700" cy="380" r="25"/></g>
-  <text x="1100" y="740" fill="#1F2521" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: energetic taco street-food spread</title>
+  <desc id="desc">Original placeholder artwork with layered taco forms, a bright paper backdrop, street-food stripes, and fresh ingredient shapes.</desc>
+  <defs>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17685F"/><stop offset="1" stop-color="#0C2F31"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF3D7"/><stop offset="1" stop-color="#E7C98B"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6CE58"/><stop offset="1" stop-color="#C88722"/></linearGradient>
+    <pattern id="specks" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r="2.5" fill="#FFF1D3" fill-opacity=".2"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="190%"><feDropShadow dx="0" dy="30" stdDeviation="24" flood-color="#062124" flood-opacity=".52"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#teal)"/>
+  <rect width="1200" height="800" fill="url(#specks)"/>
+  <circle cx="1022" cy="122" r="262" fill="#EB5C32"/>
+  <path d="M0 638 420 422l174 378H0Z" fill="#C52E36"/>
+  <g filter="url(#shadow)" transform="rotate(-5 565 407)">
+    <rect x="148" y="111" width="810" height="574" rx="42" fill="url(#paper)"/>
+    <path d="M234 498a157 157 0 0 1 314 0Z" fill="url(#shell)"/>
+    <path d="M527 494a171 171 0 0 1 342 0Z" fill="url(#shell)"/>
+    <g fill="#BB2B31"><circle cx="342" cy="452" r="25"/><circle cx="434" cy="437" r="29"/><circle cx="640" cy="438" r="28"/><circle cx="756" cy="453" r="24"/></g>
+    <g fill="#3F804B"><path d="m290 455 62-92 28 105Z"/><path d="m398 460 56-101 31 111Z"/><path d="m594 454 65-99 29 112Z"/><path d="m714 460 57-88 32 98Z"/></g>
+    <g fill="#F7E5BD"><circle cx="390" cy="399" r="16"/><circle cx="692" cy="401" r="16"/></g>
+    <path d="M228 542h645" stroke="#1C4E48" stroke-linecap="round" stroke-width="19"/>
+  </g>
+  <path d="M822 110h295M860 169h255" stroke="#FFF1D4" stroke-linecap="round" stroke-width="14" opacity=".82"/>
+  <rect x="881" y="584" width="234" height="74" rx="37" fill="#FFF1D5"/>
+  <text x="998" y="631" fill="#A92930" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE ART</text>
+  <text x="1095" y="747" fill="#FFF3D9" font-family="Arial, sans-serif" font-size="20" text-anchor="end" letter-spacing="5">STREET-FOOD STUDY</text>
 </svg>

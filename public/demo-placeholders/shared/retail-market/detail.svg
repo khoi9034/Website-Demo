@@ -1,10 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract market detail concept artwork</title>
-  <desc id="desc">Original sample composition of shelf bands, baskets, and grocery-inspired geometric forms.</desc>
-  <rect width="1200" height="800" fill="#2456A4"/>
-  <rect x="100" y="115" width="1000" height="570" rx="36" fill="#FAFAF7"/>
-  <path d="M155 315h890M155 515h890" stroke="#202020" stroke-width="20"/>
-  <g fill="#C62828"><rect x="205" y="175" width="140" height="140" rx="24"/><circle cx="490" cy="245" r="70"/><rect x="680" y="165" width="120" height="150" rx="24"/></g>
-  <g fill="#2E7B46"><circle cx="275" cy="420" r="70"/><rect x="420" y="350" width="150" height="165" rx="24"/><circle cx="735" cy="420" r="70"/><rect x="870" y="355" width="115" height="160" rx="24"/></g>
-  <text x="1080" y="750" fill="#FAFAF7" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: organized market aisle</title>
+  <desc id="desc">Original placeholder artwork with clean shelf rows, baskets, colorful category forms, and high-visibility market graphics.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2866B5"/><stop offset="1" stop-color="#13365F"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFDF8"/><stop offset="1" stop-color="#E7E0D3"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="23" stdDeviation="19" flood-color="#122B43" flood-opacity=".34"/></filter>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#FEF9EC" fill-opacity=".18"/></pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#blue)"/>
+  <rect width="1200" height="800" fill="url(#dots)"/>
+  <g filter="url(#shadow)">
+    <rect x="92" y="100" width="1016" height="574" rx="42" fill="url(#paper)"/>
+    <path d="M150 312h900M150 512h900" stroke="#263238" stroke-width="20"/>
+    <g>
+      <rect x="180" y="164" width="134" height="148" rx="24" fill="#D63D3E"/>
+      <circle cx="426" cy="238" r="74" fill="#E3A736"/>
+      <rect x="550" y="145" width="126" height="167" rx="27" fill="#36834A"/>
+      <circle cx="806" cy="238" r="74" fill="#B73D78"/>
+      <rect x="920" y="162" width="102" height="150" rx="24" fill="#D6423F"/>
+      <circle cx="238" cy="415" r="70" fill="#3A824B"/>
+      <rect x="360" y="354" width="150" height="158" rx="26" fill="#E6AE3D"/>
+      <circle cx="624" cy="420" r="70" fill="#C43C3D"/>
+      <rect x="750" y="348" width="136" height="164" rx="25" fill="#337A47"/>
+      <circle cx="974" cy="420" r="50" fill="#D7A036"/>
+    </g>
+    <g fill="#F6E6B1"><circle cx="247" cy="214" r="15"/><circle cx="616" cy="195" r="15"/><circle cx="818" cy="213" r="15"/></g>
+  </g>
+  <rect x="824" y="648" width="282" height="72" rx="36" fill="#173B69"/>
+  <text x="965" y="694" fill="#FFF9EC" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE DETAIL</text>
+  <text x="1098" y="765" fill="#FFF7E7" font-family="Arial, sans-serif" font-size="18" text-anchor="end" letter-spacing="5">ORIGINAL CONCEPT ART</text>
 </svg>

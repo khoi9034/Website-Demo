@@ -1,10 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract bakery and dessert concept artwork</title>
-  <desc id="desc">Original sample composition of soft arches, a pastry-like spiral, and editorial lines.</desc>
-  <rect width="1200" height="800" fill="#FFF1DA"/>
-  <path d="M0 800V420C0 188 188 0 420 0h80v800Z" fill="#9B3D5B"/>
-  <path d="M700 580c0-180 146-326 326-326h174v546H700Z" fill="#C89B45"/>
-  <path d="M265 515c0-120 97-217 217-217s217 97 217 217-97 217-217 217-217-97-217-217Zm105 0a112 112 0 1 0 224 0 112 112 0 0 0-224 0Z" fill="#4A3028" fill-rule="evenodd"/>
-  <path d="M770 165h300M770 215h210" stroke="#4A3028" stroke-linecap="round" stroke-width="14"/>
-  <text x="1120" y="735" fill="#4A3028" font-family="Arial, sans-serif" font-size="24" text-anchor="end" letter-spacing="5">SAMPLE CONCEPT MEDIA</text>
+  <title id="title">Sample concept image: editorial bakery display</title>
+  <desc id="desc">Original placeholder artwork with an arched display, pastry-inspired forms, a pedestal, and warm studio lighting.</desc>
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8E9"/><stop offset="1" stop-color="#E8CFA9"/></linearGradient>
+    <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7A294D"/><stop offset="1" stop-color="#321B28"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#FFDFA1" stop-opacity=".95"/><stop offset="1" stop-color="#D09B43" stop-opacity=".2"/></radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M0 60h60V0" fill="none" stroke="#5B253D" stroke-opacity=".1" stroke-width="2"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#321526" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cream)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <path d="M0 800V336C0 150 150 0 336 0h210v800Z" fill="url(#plum)"/>
+  <circle cx="956" cy="182" r="300" fill="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <path d="M657 635V340c0-149 121-270 270-270s270 121 270 270v295Z" fill="#FAECD3"/>
+    <rect x="738" y="562" width="380" height="50" rx="25" fill="#6A314B"/>
+    <rect x="902" y="610" width="52" height="112" rx="26" fill="#6A314B"/>
+    <ellipse cx="928" cy="714" rx="152" ry="28" fill="#6A314B"/>
+    <ellipse cx="928" cy="480" rx="160" ry="74" fill="#D3A34C"/>
+    <path d="M782 466c24-126 268-126 292 0Z" fill="#BD5C78"/>
+    <path d="M833 429c22-72 167-72 190 0" fill="none" stroke="#FFF6E7" stroke-linecap="round" stroke-width="18"/>
+    <g fill="#7C3653"><circle cx="835" cy="292" r="54"/><circle cx="954" cy="245" r="67"/><circle cx="1068" cy="311" r="49"/></g>
+  </g>
+  <g transform="translate(120 202)">
+    <path d="M74 380c-6-144 67-268 194-315 42 146-18 290-194 315Z" fill="#D5A64D"/>
+    <path d="M104 342c23-106 77-184 160-233M134 354c56-80 96-137 120-216" fill="none" stroke="#F6E5C8" stroke-linecap="round" stroke-width="13"/>
+  </g>
+  <rect x="118" y="622" width="250" height="74" rx="37" fill="#FFF3DE"/>
+  <text x="243" y="669" fill="#6F2948" font-family="Georgia, serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">SAMPLE ART</text>
+  <text x="1092" y="756" fill="#442036" font-family="Georgia, serif" font-size="20" text-anchor="end" letter-spacing="5">BAKERY STUDY · 01</text>
 </svg>
